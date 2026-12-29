@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mohammad Ali Sherafat | Human–Building Coordination</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 6vw 60px;max-width:1140px;font:17px/1.6 system-ui;color:#192f43;background:#fcfbf6}nav,footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;border-bottom:1px solid #bec9c6;padding:22px 0;font-size:15px}nav b{margin-right:auto}a{color:#006862;text-underline-offset:4px}a:hover{color:#9e4529}header{padding:48px 0 16px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(36px,5.6vw,66px);margin:14px 0}h2{border-top:1px solid #bbc9c6;padding-top:24px;margin-top:42px;font-size:32px}h3{font-size:24px}small{color:#076c60;font:bold 13px monospace;letter-spacing:.08em}p{max-width:75ch}header p{font-size:20px;max-width:62ch}.lead{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:center}.lead svg{width:100%}article{padding:24px;background:#e6f0ed;margin-top:32px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:14px;border-bottom:1px solid #c9d8d6;vertical-align:top}th{background:#19364a;color:white}td:first-child{width:25%;font-weight:600}td:last-child{width:21%}label,output{display:block;margin:10px 0}input{accent-color:#08786d;vertical-align:middle}pre{overflow:auto;font-size:13px}summary{cursor:pointer;color:#006361}footer{margin-top:42px;border-top:1px solid #bec9c6;border-bottom:0}
+@media(max-width:720px){.lead{display:block}.lead svg{max-width:340px}nav b{width:100%}tr,td,td:first-child,td:last-child{display:block;width:100%}td{padding:5px;border:none}tr{padding:12px 0;border-bottom:1px solid #abc}thead{display:none}header{padding-top:25px}article{padding:15px}}
+</style><body><nav><b>MOHAMMAD ALI SHERAFAT</b><a href="../index.html">Research</a><a href="../tu-delft/">TU Delft portfolio</a><a href="../Sherafat_Academic_CV.pdf">Academic CV ↓</a></nav><header><small>RESEARCH PORTFOLIO &nbsp; / &nbsp; HUMAN–BUILDING COORDINATION</small><h1>Mohammad Ali Sherafat</h1></header>
+<h2>01 &nbsp; Profile</h2>
+<p><b>MSc in Electronics Engineering</b> · Sapienza University of Rome · July 2026<br>Available as soon as work authorisation permits.</p>
+<p><b>Master’s thesis</b><br><i>Deep Reinforcement Learning for Degradation-Aware Energy Storage Arbitrage under Electricity Price Uncertainty</i></p>
+<h2>02 &nbsp; Motivation</h2>
+<p>When I scheduled a heat pump under variable tariffs, I represented comfort with upper and lower temperature limits. A schedule can satisfy both limits and still leave one person consistently uncomfortable. I want to study how agents can recognise that pattern, explain the trade-off and learn from occupants’ objections.</p>
+<p>At Delft, I would test whether showing people the cost and comfort consequences of an alternative action helps them correct a building controller. I would track individual discomfort alongside total energy use, so that a good average cannot hide repeated compromises by the same person.</p>
+<h2>03 &nbsp; Technical skills</h2>
+<table><thead><tr><th>Tool</th><th>Past project</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Python, Gymnasium</td><td>Built a continuous-action storage simulator with charge limits, efficiency losses and battery wear.</td><td><a href="#thesis">Thesis summary</a></td></tr>
+<tr><td>PyTorch, Stable-Baselines3</td><td>Trained SAC and TD3 policies under empirical and synthetic price scenarios.</td><td><a href="#thesis">Policy results</a></td></tr>
+<tr><td>NumPy, pandas, Matplotlib</td><td>Prepared price scenarios and visualised episode-level battery actions and net reward.</td><td><a href="#thesis">Method</a></td></tr>
+<tr><td>Python</td><td>Worked on residential microgrid control using forecasts of photovoltaic output and demand.</td><td><a href="https://iris.uniroma1.it/handle/11573/1777890">Paper record</a></td></tr>
+<tr><td>TensorFlow, Keras, scikit-learn</td><td>Compared LSTM, random forest and linear regression forecasts using weather observations from Rome.</td><td>No public link</td></tr>
+<tr><td>Arduino Mega 2560</td><td>Built a monitoring device that records temperature, humidity, gas concentration and dust levels.</td><td><a href="#sensor">System design</a></td></tr>
+</tbody></table>
+<h2>04 &nbsp; Experience and fit</h2>
+<table><thead><tr><th>Research need</th><th>Experience and contribution</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Agent coordination</td><td>Building systems compete for resources. I implemented multi-agent reinforcement learning and modelled the scheduling of several energy assets.</td><td>No public link</td></tr>
+<tr><td>Comfort constraints</td><td>Tariffs can shift heating away from occupied hours. I modelled building temperatures and scheduled heat pumps within comfort bounds.</td><td><a href="#demo">Related illustration</a></td></tr>
+<tr><td>Changing conditions</td><td>Forecast quality can change controller performance. I compared learned and heuristic policies across two price distributions.</td><td><a href="#thesis">Thesis findings</a></td></tr>
+<tr><td>Occupant feedback</td><td>People may disagree about suitable settings. I want to extend my scheduling models to learn individual preferences from rejected proposals.</td><td>Proposed research</td></tr>
+<tr><td>Semantic knowledge graphs</td><td>Connecting rooms, sensors and actions could help explain recommendations. I would learn to represent those relationships in a building knowledge graph.</td><td>Development goal</td></tr>
+</tbody></table>
+<h2>05 &nbsp; Selected work and code</h2>
+<table><thead><tr><th>Project</th><th>Individual contribution</th><th>Work or code</th></tr></thead><tbody>
+<tr><td>Battery arbitrage</td><td>Designed the environment, rewards, baselines and evaluation scenarios for my master’s thesis.</td><td><a href="#thesis">Research note</a></td></tr>
+<tr><td>IJCCI 2026</td><td>Implemented PPO training and evaluation and compared it with rule-based and model predictive control. The team repository is private.</td><td><a href="https://iris.uniroma1.it/handle/11573/1777890">Publication</a></td></tr>
+<tr><td>Environmental sensing</td><td>Implemented sensor acquisition, warning logic, display and storage on an embedded platform.</td><td><a href="#sensor">Design note</a></td></tr>
+<tr><td>Heating decisions</td><td>My scheduling work motivates this AI-assisted illustration of a cost–comfort trade-off. The example uses synthetic inputs.</td><td><a href="#demo">Demo and source</a></td></tr>
+</tbody></table>
+<h3 id="thesis">When does the best battery policy change?</h3>
+<p>I trained controllers to choose how much to charge or discharge. I compared their net rewards with a threshold rule and a continuous price-based heuristic, accounting for battery throughput and terminal charge. TD3 performed best on empirical prices, while SAC led on hybrid autoregressive scenarios. This reversal is why I would test building agents across different occupancy patterns before choosing a controller.</p>
+<h3 id="sensor">From room measurements to a usable record</h3>
+<p>I combined a DHT22 with gas and dust sensors. An LCD displayed current readings, an SD card retained the history and ThingSpeak provided remote visualisation. These measurements describe the room. Inferring who is present would require additional evidence.</p>
+<article id="demo"><small>ILLUSTRATIVE MODEL &nbsp; / &nbsp; SYNTHETIC DATA</small><h3>Should the heat pump run this hour?</h3>
+<p>Two occupants share a room. Adjust their preferred temperatures and the tariff to see which of three power settings minimises the combined cost.</p>
+<label>Occupant A <input type="range" min="18" max="24" value="20" id="a"> <b id="aa"></b></label>
+<label>Occupant B <input type="range" min="18" max="24" value="23" id="b"> <b id="bb"></b></label>
+<label>Tariff <input type="range" min="5" max="80" value="25" id="c"> <b id="cc"></b></label>
+<output id="result" aria-live="polite"></output>
+<p>Assume 20°C indoors, 10°C outdoors, heat loss of 0.2 kW/K, thermal capacity of 2 kWh/K and a heat pump COP of 3. Each degree of deviation per person adds €0.20 to the score. Ties favour lower power. This one-hour calculation uses a fixed rule, not a trained policy.</p>
+<details><summary>View calculation code</summary><pre id="code"></pre></details></article>
+<script>
+function compare(A,B,cents){
+ return [0,1,2].map(kW=>{
+  const temp=20+(3*kW-0.2*(20-10))/2;
+  const bill=cents*kW/100;
+  const deviations=[Math.abs(temp-A),Math.abs(temp-B)];
+  const score=bill+0.20*(deviations[0]+deviations[1]);
+  return {kW,temp,bill,deviations,score};
+ }).sort((u,v)=>Math.round(100*u.score)-Math.round(100*v.score));
+}
+const el=id=>document.getElementById(id);
+function update(){
+ const values=['a','b','c'].map(k=>Number(el(k).value));
+ ['aa','bb','cc'].forEach((k,i)=>el(k).textContent=values[i]+(i===2?' ct/kWh':'°C'));
+ el('result').innerHTML=compare(...values).map((x,i)=>'<p><b>'+(i?'Alternative':'Recommended')+' · '+x.kW+' kW → '+x.temp+'°C</b><br>Electricity €'+x.bill.toFixed(2)+' · Deviations A / B: '+x.deviations.join('°C / ')+'°C · Score €'+x.score.toFixed(2)+'</p>').join('');
+}
+el('code').textContent=compare.toString();document.addEventListener('input',update);update();
+</script></body></html>
