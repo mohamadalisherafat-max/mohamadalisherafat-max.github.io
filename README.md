@@ -21,3 +21,7 @@ Each folder includes a README. Run the PJM projects in separate virtual environm
 ## Website
 
 The static site runs directly from index.html. Use Python to preview locally with `python -m http.server 8000`. The project pages credit research collaborators and distinguish lab measurements, model outputs and proposed work.
+
+## Industrial automation
+
+[Automation projects](https://mohamadalisherafat-max.github.io/#automation) include Siemens S7 programming and commissioning, Siemens LOGO! relay logic, and WinCC HMI/SCADA diagnostics. [Try the simulated command and feedback panel](https://mohamadalisherafat-max.github.io/#scada).

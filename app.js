@@ -1,6 +1,6 @@
 const prices=[21.22, 18.22, 14.75, 28.81, 23.86, 24.74, 55.2, 35.38, 29.79, 32.8, 32.8, 27.77, 34.49, 27.94, 22.56, 25.18, 32.96, 47.98, 37.69, 33.21, 32.53, 29.08, 30.1, 27.74, 25.35, 27.15, 28.63, 21.27, 17.85, 18.79, 22.69, 30.34, 41.53, 107.34, 87.57, 36.08, 42.89, 37.75, 30.6, 32.37, 57.28, 55.12, 57.53, 53.25, 48.23, 33.42, 32.38, 33.19];
 const el=id=>document.getElementById(id);
-const groups={projects:'All projects',energy:'Energy systems',ml:'Machine learning',electronics:'Electronics',industrial:'Maintenance',code:'With code'};
+const groups={projects:'All projects',energy:'Energy systems',ml:'Machine learning',automation:'Automation',electronics:'Electronics',industrial:'Maintenance',code:'With code'};
 let current='projects',last='';
 const cards=[...document.querySelectorAll('.card')];
 for(const [id,title] of Object.entries(groups)){
@@ -60,3 +60,18 @@ function replay(e){
 ['buy','sell'].forEach(id=>el(id).addEventListener('input',replay));
 el('reset').onclick=()=>{el('buy').value=34;el('sell').value=64;replay()};
 replay();
+
+function showFeedback(){
+ const index=Number(el('command').value)*2+Number(el('feedback').value);
+ const states=[
+ ['Stopped','Both the command and running feedback are off.'],
+ ['Unexpected running feedback','Running feedback remains on despite the absence of a run command.'],
+ ['Start unconfirmed','The PLC requested a start. Running feedback is still absent.'],
+ ['Running','The run command and running feedback agree.']
+ ];
+ el('signalStatus').textContent=states[index][0];
+ el('signalStatus').style.color=index===1||index===2?'#99400d':'#006f5b';
+ el('signalNote').textContent=states[index][1];
+}
+for(const id of ['command','feedback'])el(id).addEventListener('change',showFeedback);
+showFeedback();
