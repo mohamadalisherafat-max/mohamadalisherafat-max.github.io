@@ -1,15 +1,1053 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mohammad Ali Sherafat | Energy systems and control</title><style>
-*{box-sizing:border-box}body{margin:0 auto;padding:0 6vw 60px;max-width:1140px;font:17px/1.6 system-ui;color:#192f43;background:#fcfbf6}nav,footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;border-bottom:1px solid #bec9c6;padding:22px 0;font-size:15px}nav b{margin-right:auto}a{color:#006862;text-underline-offset:4px}a:hover{color:#9e4529}header{padding:48px 0 16px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(36px,5.6vw,66px);margin:14px 0}h2{border-top:1px solid #bbc9c6;padding-top:24px;margin-top:42px;font-size:32px}h3{font-size:24px}small{color:#076c60;font:bold 13px monospace;letter-spacing:.08em}p{max-width:75ch}header p{font-size:20px;max-width:62ch}.lead{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:center}.lead svg{width:100%}article{padding:24px;background:#e6f0ed;margin-top:32px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:14px;border-bottom:1px solid #c9d8d6;vertical-align:top}th{background:#19364a;color:white}td:first-child{width:25%;font-weight:600}td:last-child{width:21%}label,output{display:block;margin:10px 0}input{accent-color:#08786d;vertical-align:middle}pre{overflow:auto;font-size:13px}summary{cursor:pointer;color:#006361}footer{margin-top:42px;border-top:1px solid #bec9c6;border-bottom:0}
-@media(max-width:720px){.lead{display:block}.lead svg{max-width:340px}nav b{width:100%}tr,td,td:first-child,td:last-child{display:block;width:100%}td{padding:5px;border:none}tr{padding:12px 0;border-bottom:1px solid #abc}thead{display:none}header{padding-top:25px}article{padding:15px}}
-</style><body><nav><b>MOHAMMAD ALI SHERAFAT</b><a href="index.html">Research</a><a href="tu-delft/">TU Delft portfolio</a><a href="Sherafat_Academic_CV.pdf">Academic CV ↓</a></nav><header class="lead"><div><small>ENERGY SYSTEMS &amp; CONTROL</small><h1>Mohammad Ali Sherafat</h1><p>I study how energy controllers make decisions when forecasts are uncertain and each action has a long-term cost, from battery wear to occupant discomfort.</p><a href="#publication">Read the paper</a> &nbsp; · &nbsp; <a href="tu-delft/#demo">Try the heating model</a></div>
-<svg viewBox="0 0 340 260" role="img" aria-label="Conceptual diagram of a controller selecting battery actions from price and state of charge with feedback"><rect width="340" height="260" fill="#e4efea"/><g fill="#173649" text-anchor="middle" font-family="system-ui" font-size="15"><text x="170" y="35">Price + state of charge</text><rect x="76" y="71" width="188" height="48" rx="4" fill="#126c61"/><text x="170" y="100" fill="white">Control policy</text><text x="170" y="162">Charge or discharge</text><text x="170" y="216">Revenue − wear cost</text></g><path d="M170 44V67m-5-6l5 6 5-6M170 119v24m-5-6 5 6 5-6M170 169v27m-5-6 5 6 5-6M255 212h44V95h-32m6-5-6 5 6 5" stroke="#126c61" stroke-width="2" fill="none"/></svg></header>
-<h2 id="publication">Selected publication</h2><small>IJCCI 2026 &nbsp; / &nbsp; RESIDENTIAL MICROGRIDS</small>
-<h3><a href="https://iris.uniroma1.it/handle/11573/1777890">A Reinforcement Learning Model for Microgrid Energy Management under Uncertainty and Battery Degradation</a></h3>
-<p>G. Ferro, A. Orlandi, <b>M. Ali Sherafat</b>, E. De Santis and A. Rizzi</p>
-<p>I implemented PPO training and evaluation and compared its decisions with rule-based and model predictive controllers. We studied how far ahead the controller needs to see solar generation and demand to reduce electricity costs while limiting battery wear.</p>
-<h2>Master’s thesis</h2><small>SAPIENZA UNIVERSITY OF ROME &nbsp; / &nbsp; 2026</small><h3>Deep Reinforcement Learning for Degradation-Aware Energy Storage Arbitrage under Electricity Price Uncertainty</h3>
-<p>I built a battery simulation in Gymnasium and trained SAC and TD3 on continuous charging and discharging decisions. TD3 achieved the highest mean net reward on empirical price scenarios. SAC performed best on hybrid autoregressive scenarios. The choice of price model changed which controller I would select.</p>
-<p>Supervised by Antonello Rizzi and Enrico De Santis.</p>
-<h2>From storage to buildings</h2><p>When I scheduled a heat pump, I used temperature limits to represent comfort. Two people can disagree about a room even when both limits are satisfied. How could a controller account for that?</p>
-<p><a href="tu-delft/#demo">Explore the interactive example and its source code →</a></p>
-<h2>Education</h2><p><b>MSc, Electronics Engineering</b> · Sapienza University of Rome, 2026<br><b>BSc, Electrical Engineering</b> · Shahid Chamran University of Ahvaz, 2022</p><footer>Mohammad Ali Sherafat &nbsp; / &nbsp; <a href="Sherafat_Academic_CV.pdf">Download academic CV (PDF)</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Mohammad Ali Sherafat, electronics engineer in Berlin. Projects in battery optimisation, reinforcement learning, RF design and embedded systems."><title>Mohammad Ali Sherafat | Engineering portfolio</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><a class="logo" href="./index.html"><svg viewBox="0 0 40 36" aria-hidden="true"><rect width="40" height="36" rx="9" fill="#006f5b"/><path d="M4 20H11L16 8L22 28L27 15L30 20H36" stroke="#dcffe4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>M. A. Sherafat</a><a href="#projects">Projects</a><a class="hide" href="research.html">Research</a><a class="hide" href="#about">About</a><a class="btn light" href="Sherafat_Academic_CV.pdf">View CV <span class="ar">↗</span></a></nav>
+<main><div id="home"><section class="hero"><div><div class="over"><i class="dot"></i>Electronics engineer &nbsp; / &nbsp; Berlin, DE</div>
+<h1>Mohammad Ali<br>Sherafat</h1>
+<p>I build models that decide when to charge a battery, when to sell power and how much battery life a trade is worth.</p>
+<div class="buttons"><a class="btn" href="#projects">Explore projects <span class="ar">↓</span></a><a class="btn light" href="https://github.com/mohamadalisherafat-max">GitHub <span class="ar">↗</span></a></div></div>
+<img src="storage.svg" width="640" height="480" style="height:auto" alt="Isometric diagram of a battery storage container linked to solar panels, an inverter and the grid"></section>
+<section class="section" id="projects"><div class="row"><h2>Engineering projects</h2><small id="count" aria-live="polite"></small></div>
+<div id="filters" aria-label="Filter projects"></div><div class="grid">
+<a class="card" id="card-thesis" data-group="energy ml" href="#thesis"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><g transform="translate(87 34)"><path fill="#60be94" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#d9efe6"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#006758"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#60be94"/></g><g transform="translate(151 34)"><path fill="#60be94" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#d9efe6"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#006758"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#60be94"/></g><g transform="translate(215 34)"><path fill="#60be94" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#d9efe6"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#006758"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#60be94"/></g><path d="M0 74h87m193 0h80" stroke-dasharray="6 4"/></svg><div class="desc"><div class="meta">MSc thesis · 2026</div><h3>Battery trading under price uncertainty</h3><p>TD3 led on empirical prices. SAC led on hybrid scenarios. What changed the ranking?</p><div class="tags"><span>SAC</span><span>TD3</span><span>Battery wear</span><b>↗</b></div></div></a>
+<a class="card" id="card-microgrid" data-group="energy ml" href="#microgrid"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><path d="M0 104H360M85 104V59l40-32 40 32v45H85M165 59h102v45H165M125 27h102l40 32H165Z" fill="#e0eafa"/><path d="M145 33h78l24 20h-78Z" fill="#87aee0"/><path d="M157 43h78M164 33l24 20M184 33l24 20M204 33l24 20M117 104V75h16v29M181 74h25v16h-25Z"/><rect x="219" y="75" width="36" height="40" fill="#e0eafa"/><path d="M225 84h24m-24 6h24m-24 6h24" stroke-width="4"/><circle cx="69" cy="36" r="13" fill="#87aee0"/></svg><div class="desc"><div class="meta">IJCCI 2026 · Research</div><h3>Managing a solar microgrid</h3><p>In one 24-hour forecast setting, lower battery wear outweighed higher grid costs and cut total cost by 10.5%.</p><div class="tags"><span>PPO</span><span>MPC</span><span>Solar PV</span><b>↗</b></div></div></a>
+<a class="card" id="card-dispatch" data-group="energy ml code" href="#dispatch"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#e69759" stroke="none" opacity=".27" points="0,148 0.0,116.3 7.7,119.5 15.3,123.2 23.0,108.2 30.6,113.5 38.3,112.5 46.0,79.9 53.6,101.1 61.3,107.1 68.9,103.9 76.6,103.9 84.3,109.3 91.9,102.1 99.6,109.1 107.2,114.9 114.9,112.1 122.6,103.7 130.2,87.7 137.9,98.7 145.5,103.5 153.2,104.2 160.9,107.9 168.5,106.8 176.2,109.3 183.8,111.9 191.5,109.9 199.1,108.4 206.8,116.2 214.5,119.9 222.1,118.9 229.8,114.7 237.4,106.5 245.1,94.6 252.8,24.1 260.4,45.3 268.1,100.4 275.7,93.1 283.4,98.6 291.1,106.3 298.7,104.4 306.4,77.7 314.0,80.0 321.7,77.4 329.4,82.0 337.0,87.4 344.7,103.2 352.3,104.4 360.0,103.5 360,148"/><polyline stroke-width="2.2" points="0.0,116.3 7.7,119.5 15.3,123.2 23.0,108.2 30.6,113.5 38.3,112.5 46.0,79.9 53.6,101.1 61.3,107.1 68.9,103.9 76.6,103.9 84.3,109.3 91.9,102.1 99.6,109.1 107.2,114.9 114.9,112.1 122.6,103.7 130.2,87.7 137.9,98.7 145.5,103.5 153.2,104.2 160.9,107.9 168.5,106.8 176.2,109.3 183.8,111.9 191.5,109.9 199.1,108.4 206.8,116.2 214.5,119.9 222.1,118.9 229.8,114.7 237.4,106.5 245.1,94.6 252.8,24.1 260.4,45.3 268.1,100.4 275.7,93.1 283.4,98.6 291.1,106.3 298.7,104.4 306.4,77.7 314.0,80.0 321.7,77.4 329.4,82.0 337.0,87.4 344.7,103.2 352.3,104.4 360.0,103.5"/><path stroke-dasharray="5 6" d="M0 70H360M0 103H360"/><circle cx="253" cy="24" r="5" fill="#91522b"/><circle cx="291" cy="106" r="5" fill="#e69759"/></svg><div class="desc"><div class="meta">Interactive · Python</div><h3>Battery dispatch simulator</h3><p>Change the buy and sell thresholds, replay 48 hours of PJM prices and compare the results with dynamic programming.</p><div class="tags"><span>DP</span><span>Backward ADP</span><b>↗</b></div></div></a>
+<a class="card" id="card-solar" data-group="energy" href="#solar"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><circle cx="180" cy="68" r="30" fill="#60be94"/><path d="M60 100h240M95 110h170M123 120h114M180 11v17M122 68h17m82 0h17M140 28l12 12M220 28l-12 12"/></svg><div class="desc"><div class="meta">Tariff design</div><h3>Solar exports and peak shaving</h3><p>Daily demand charges reduced average peak imports while the largest individual peak stayed unchanged.</p><div class="tags"><span>PVGIS</span><span>Optimisation</span><b>↗</b></div></div></a>
+<a class="card" id="card-calabria" data-group="energy ml code" href="#calabria"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polyline opacity=".65" points="0.0,80.3 6.2,87.6 12.4,83.1 18.6,76.5 24.8,90.9 31.0,98.6 37.2,98.8 43.4,99.8 49.6,99.8 55.8,100.7 62.0,96.1 68.2,91.2 74.4,91.1 80.6,83.7 86.8,80.0 93.0,85.7 99.2,83.8 105.4,90.1 111.6,84.2 117.8,84.2 124.0,83.6 130.2,88.1 136.4,79.3 142.6,79.2 148.8,78.6 155.0,80.5 161.2,75.6 167.4,71.4 173.6,65.0 179.8,59.9 186.0,38.7 192.2,43.8 198.4,52.9 204.6,63.3 210.8,58.7 217.0,47.5 223.2,56.3 229.4,67.0 235.6,77.2 241.8,74.0 248.0,75.5 254.2,71.4 260.4,78.4 266.6,78.6 272.8,86.0 279.0,85.2 285.2,80.1 291.4,80.3 297.6,86.0 303.8,86.5 310.0,86.3 316.2,86.4 322.4,98.1 328.6,100.3 334.8,102.8 341.0,105.3 347.2,104.5 353.4,97.2 359.6,100.8"/><polyline opacity=".65" points="0.0,89.7 6.2,83.3 12.4,95.2 18.6,88.9 24.8,90.4 31.0,96.7 37.2,100.2 43.4,100.3 49.6,96.0 55.8,90.9 62.0,99.8 68.2,100.9 74.4,101.6 80.6,94.3 86.8,100.4 93.0,91.5 99.2,91.5 105.4,97.3 111.6,100.8 117.8,101.1 124.0,100.0 130.2,98.8 136.4,99.5 142.6,98.9 148.8,96.5 155.0,95.7 161.2,95.0 167.4,94.5 173.6,93.0 179.8,78.4 186.0,76.5 192.2,74.0 198.4,88.5 204.6,92.9 210.8,92.0 217.0,94.2 223.2,92.5 229.4,98.8 235.6,99.9 241.8,100.8 248.0,103.8 254.2,105.3 260.4,105.8 266.6,106.4 272.8,110.4 279.0,108.6 285.2,107.6 291.4,107.7 297.6,111.9 303.8,109.1 310.0,109.8 316.2,110.7 322.4,111.9 328.6,105.5 334.8,110.1 341.0,107.2 347.2,112.2 353.4,111.2 359.6,105.0"/><polyline opacity=".65" points="0.0,91.5 6.2,92.3 12.4,90.7 18.6,77.8 24.8,78.1 31.0,93.8 37.2,95.7 43.4,78.1 49.6,70.4 55.8,76.4 62.0,73.2 68.2,79.7 74.4,89.9 80.6,92.4 86.8,91.4 93.0,100.7 99.2,101.3 105.4,100.9 111.6,101.2 117.8,98.7 124.0,100.0 130.2,95.8 136.4,99.5 142.6,89.4 148.8,96.1 155.0,95.7 161.2,92.7 167.4,80.2 173.6,74.7 179.8,68.7 186.0,68.4 192.2,77.1 198.4,82.4 204.6,90.6 210.8,93.7 217.0,91.5 223.2,98.0 229.4,96.7 235.6,99.9 241.8,98.9 248.0,105.0 254.2,98.5 260.4,97.1 266.6,90.5 272.8,100.3 279.0,100.5 285.2,105.3 291.4,107.0 297.6,110.8 303.8,112.9 310.0,113.7 316.2,113.7 322.4,115.1 328.6,115.2 334.8,113.0 341.0,115.1 347.2,113.6 353.4,107.2 359.6,108.7"/><polyline opacity=".65" points="0.0,62.4 6.2,56.4 12.4,63.2 18.6,52.5 24.8,59.2 31.0,59.0 37.2,66.0 43.4,57.0 49.6,59.9 55.8,58.5 62.0,58.2 68.2,58.3 74.4,61.1 80.6,59.7 86.8,59.3 93.0,59.0 99.2,59.1 105.4,59.0 111.6,58.9 117.8,65.3 124.0,66.8 130.2,79.8 136.4,88.0 142.6,90.7 148.8,87.7 155.0,72.9 161.2,66.3 167.4,73.2 173.6,77.8 179.8,65.7 186.0,53.0 192.2,51.9 198.4,59.5 204.6,49.0 210.8,60.8 217.0,58.4 223.2,51.8 229.4,53.6 235.6,64.7 241.8,64.0 248.0,76.9 254.2,87.6 260.4,84.5 266.6,77.4 272.8,86.8 279.0,90.2 285.2,96.6 291.4,97.8 297.6,104.3 303.8,108.3 310.0,100.4 316.2,97.8 322.4,97.1 328.6,92.8 334.8,89.5 341.0,92.3 347.2,88.4 353.4,90.3 359.6,87.5"/></svg><div class="desc"><div class="meta">Market data · Python</div><h3>Two ways to simulate electricity prices</h3><p>Compare volatility and price changes across 200 paths built from Calabria day-ahead prices.</p><div class="tags"><span>ENTSO-E</span><span>Time series</span><b>↗</b></div></div></a>
+<a class="card" id="card-wear" data-group="energy ml" href="#wear"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#e69759" stroke="none" opacity=".27" points="0,148 0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1 360,148"/><polyline stroke-width="2.2" points="0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1"/></svg><div class="desc"><div class="meta">Simulation study</div><h3>What does another cycle cost?</h3><p>I compared three wear penalties and used rainflow counting to examine the cycles produced by each policy.</p><div class="tags"><span>Rainflow</span><span>RL</span><b>↗</b></div></div></a>
+<a class="card" id="card-control" data-group="energy ml" href="#control"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><path d="M0 104H360M85 104V59l40-32 40 32v45H85M165 59h102v45H165M125 27h102l40 32H165Z" fill="#d9efe6"/><path d="M145 33h78l24 20h-78Z" fill="#60be94"/><path d="M157 43h78M164 33l24 20M184 33l24 20M204 33l24 20M117 104V75h16v29M181 74h25v16h-25Z"/><rect x="219" y="75" width="36" height="40" fill="#d9efe6"/><path d="M225 84h24m-24 6h24m-24 6h24" stroke-width="4"/><circle cx="69" cy="36" r="13" fill="#60be94"/></svg><div class="desc"><div class="meta">Controller benchmark</div><h3>Grid costs versus battery wear</h3><p>In 11,711 steps, the controller with the lowest wear still spent more overall than the winning strategy.</p><div class="tags"><span>PPO</span><span>SAC</span><span>TD3</span><b>↗</b></div></div></a>
+<a class="card" id="card-load" data-group="energy ml" href="#load"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><circle cx="180" cy="68" r="30" fill="#87aee0"/><path d="M60 100h240M95 110h170M123 120h114M180 11v17M122 68h17m82 0h17M140 28l12 12M220 28l-12 12"/></svg><div class="desc"><div class="meta">Team project · 2024</div><h3>Estimating demand from weather</h3><p>How closely can weather and calendar features explain variation in electricity demand?</p><div class="tags"><span>Random forest</span><span>LSTM</span><b>↗</b></div></div></a>
+<a class="card" id="card-gym" data-group="energy ml code" href="#gym"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><g transform="translate(87 34)"><path fill="#e69759" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#f8e9d8"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#91522b"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#e69759"/></g><g transform="translate(151 34)"><path fill="#e69759" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#f8e9d8"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#91522b"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#e69759"/></g><g transform="translate(215 34)"><path fill="#e69759" d="M0 5l10-7h48v77l-10 7H0Z"/><rect y="5" width="48" height="77" fill="#f8e9d8"/><path d="M48 5l10-7M6 69h36M6 73h36"/><rect x="7" y="12" width="34" height="6" fill="#91522b"/><path d="M26 30l-11 17h8l-3 12 13-18h-9Z" fill="#e69759"/></g><path d="M0 74h87m193 0h80" stroke-dasharray="6 4"/></svg><div class="desc"><div class="meta">Simulation · Python</div><h3>Continuous battery control</h3><p>A Gymnasium environment settles feasible power at each interval and tracks energy losses in both directions.</p><div class="tags"><span>Gymnasium</span><span>NumPy</span><b>↗</b></div></div></a>
+<a class="card" id="card-scenarios" data-group="energy ml code" href="#scenarios"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polyline opacity=".65" points="0.0,80.3 6.2,87.6 12.4,83.1 18.6,76.5 24.8,90.9 31.0,98.6 37.2,98.8 43.4,99.8 49.6,99.8 55.8,100.7 62.0,96.1 68.2,91.2 74.4,91.1 80.6,83.7 86.8,80.0 93.0,85.7 99.2,83.8 105.4,90.1 111.6,84.2 117.8,84.2 124.0,83.6 130.2,88.1 136.4,79.3 142.6,79.2 148.8,78.6 155.0,80.5 161.2,75.6 167.4,71.4 173.6,65.0 179.8,59.9 186.0,38.7 192.2,43.8 198.4,52.9 204.6,63.3 210.8,58.7 217.0,47.5 223.2,56.3 229.4,67.0 235.6,77.2 241.8,74.0 248.0,75.5 254.2,71.4 260.4,78.4 266.6,78.6 272.8,86.0 279.0,85.2 285.2,80.1 291.4,80.3 297.6,86.0 303.8,86.5 310.0,86.3 316.2,86.4 322.4,98.1 328.6,100.3 334.8,102.8 341.0,105.3 347.2,104.5 353.4,97.2 359.6,100.8"/><polyline opacity=".65" points="0.0,89.7 6.2,83.3 12.4,95.2 18.6,88.9 24.8,90.4 31.0,96.7 37.2,100.2 43.4,100.3 49.6,96.0 55.8,90.9 62.0,99.8 68.2,100.9 74.4,101.6 80.6,94.3 86.8,100.4 93.0,91.5 99.2,91.5 105.4,97.3 111.6,100.8 117.8,101.1 124.0,100.0 130.2,98.8 136.4,99.5 142.6,98.9 148.8,96.5 155.0,95.7 161.2,95.0 167.4,94.5 173.6,93.0 179.8,78.4 186.0,76.5 192.2,74.0 198.4,88.5 204.6,92.9 210.8,92.0 217.0,94.2 223.2,92.5 229.4,98.8 235.6,99.9 241.8,100.8 248.0,103.8 254.2,105.3 260.4,105.8 266.6,106.4 272.8,110.4 279.0,108.6 285.2,107.6 291.4,107.7 297.6,111.9 303.8,109.1 310.0,109.8 316.2,110.7 322.4,111.9 328.6,105.5 334.8,110.1 341.0,107.2 347.2,112.2 353.4,111.2 359.6,105.0"/><polyline opacity=".65" points="0.0,91.5 6.2,92.3 12.4,90.7 18.6,77.8 24.8,78.1 31.0,93.8 37.2,95.7 43.4,78.1 49.6,70.4 55.8,76.4 62.0,73.2 68.2,79.7 74.4,89.9 80.6,92.4 86.8,91.4 93.0,100.7 99.2,101.3 105.4,100.9 111.6,101.2 117.8,98.7 124.0,100.0 130.2,95.8 136.4,99.5 142.6,89.4 148.8,96.1 155.0,95.7 161.2,92.7 167.4,80.2 173.6,74.7 179.8,68.7 186.0,68.4 192.2,77.1 198.4,82.4 204.6,90.6 210.8,93.7 217.0,91.5 223.2,98.0 229.4,96.7 235.6,99.9 241.8,98.9 248.0,105.0 254.2,98.5 260.4,97.1 266.6,90.5 272.8,100.3 279.0,100.5 285.2,105.3 291.4,107.0 297.6,110.8 303.8,112.9 310.0,113.7 316.2,113.7 322.4,115.1 328.6,115.2 334.8,113.0 341.0,115.1 347.2,113.6 353.4,107.2 359.6,108.7"/><polyline opacity=".65" points="0.0,62.4 6.2,56.4 12.4,63.2 18.6,52.5 24.8,59.2 31.0,59.0 37.2,66.0 43.4,57.0 49.6,59.9 55.8,58.5 62.0,58.2 68.2,58.3 74.4,61.1 80.6,59.7 86.8,59.3 93.0,59.0 99.2,59.1 105.4,59.0 111.6,58.9 117.8,65.3 124.0,66.8 130.2,79.8 136.4,88.0 142.6,90.7 148.8,87.7 155.0,72.9 161.2,66.3 167.4,73.2 173.6,77.8 179.8,65.7 186.0,53.0 192.2,51.9 198.4,59.5 204.6,49.0 210.8,60.8 217.0,58.4 223.2,51.8 229.4,53.6 235.6,64.7 241.8,64.0 248.0,76.9 254.2,87.6 260.4,84.5 266.6,77.4 272.8,86.8 279.0,90.2 285.2,96.6 291.4,97.8 297.6,104.3 303.8,108.3 310.0,100.4 316.2,97.8 322.4,97.1 328.6,92.8 334.8,89.5 341.0,92.3 347.2,88.4 353.4,90.3 359.6,87.5"/></svg><div class="desc"><div class="meta">Simulation · Python</div><h3>Stress testing a trading rule</h3><p>One threshold controller, 2,000 simulated price paths and a historical comparison on PJM data.</p><div class="tags"><span>AR models</span><span>Monte Carlo</span><b>↗</b></div></div></a>
+<a class="card" id="card-agents" data-group="energy ml code" href="#agents"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#87aee0" stroke="none" opacity=".27" points="0,148 0.0,116.3 7.7,119.5 15.3,123.2 23.0,108.2 30.6,113.5 38.3,112.5 46.0,79.9 53.6,101.1 61.3,107.1 68.9,103.9 76.6,103.9 84.3,109.3 91.9,102.1 99.6,109.1 107.2,114.9 114.9,112.1 122.6,103.7 130.2,87.7 137.9,98.7 145.5,103.5 153.2,104.2 160.9,107.9 168.5,106.8 176.2,109.3 183.8,111.9 191.5,109.9 199.1,108.4 206.8,116.2 214.5,119.9 222.1,118.9 229.8,114.7 237.4,106.5 245.1,94.6 252.8,24.1 260.4,45.3 268.1,100.4 275.7,93.1 283.4,98.6 291.1,106.3 298.7,104.4 306.4,77.7 314.0,80.0 321.7,77.4 329.4,82.0 337.0,87.4 344.7,103.2 352.3,104.4 360.0,103.5 360,148"/><polyline stroke-width="2.2" points="0.0,116.3 7.7,119.5 15.3,123.2 23.0,108.2 30.6,113.5 38.3,112.5 46.0,79.9 53.6,101.1 61.3,107.1 68.9,103.9 76.6,103.9 84.3,109.3 91.9,102.1 99.6,109.1 107.2,114.9 114.9,112.1 122.6,103.7 130.2,87.7 137.9,98.7 145.5,103.5 153.2,104.2 160.9,107.9 168.5,106.8 176.2,109.3 183.8,111.9 191.5,109.9 199.1,108.4 206.8,116.2 214.5,119.9 222.1,118.9 229.8,114.7 237.4,106.5 245.1,94.6 252.8,24.1 260.4,45.3 268.1,100.4 275.7,93.1 283.4,98.6 291.1,106.3 298.7,104.4 306.4,77.7 314.0,80.0 321.7,77.4 329.4,82.0 337.0,87.4 344.7,103.2 352.3,104.4 360.0,103.5"/><path stroke-dasharray="5 6" d="M0 70H360M0 103H360"/><circle cx="253" cy="24" r="5" fill="#274c84"/><circle cx="291" cy="106" r="5" fill="#87aee0"/></svg><div class="desc"><div class="meta">Pilot · Python</div><h3>Training trading agents on PJM</h3><p>SAC led on simulated empirical prices. A simple threshold policy beat the agents on the observed test path.</p><div class="tags"><span>PyTorch</span><span>TD3</span><span>SAC</span><b>↗</b></div></div></a>
+<a class="card" id="card-monitor" data-group="electronics industrial code" href="#monitor"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><rect x="139" y="33" width="82" height="82" rx="6" fill="#e69759"/><rect x="147" y="41" width="66" height="66" rx="4" fill="#f8e9d8"/><circle cx="157" cy="51" r="3" fill="#91522b"/><path d="M152 16v17m0 82v17M95 74h44m82 0h44"/><path d="M160 16v17m0 82v17M95 82h44m82 0h44"/><path d="M168 16v17m0 82v17M95 90h44m82 0h44"/><path d="M176 16v17m0 82v17M95 98h44m82 0h44"/><path d="M184 16v17m0 82v17M95 106h44m82 0h44"/><path d="M192 16v17m0 82v17M95 114h44m82 0h44"/><path d="M200 16v17m0 82v17M95 122h44m82 0h44"/><path d="M208 16v17m0 82v17M95 130h44m82 0h44"/></svg><div class="desc"><div class="meta">Embedded systems</div><h3>Environmental monitor</h3><p>An Arduino Mega logs sensor events to SD, displays readings locally and sends data to an Android terminal.</p><div class="tags"><span>C++</span><span>Bluetooth</span><b>↗</b></div></div></a>
+<a class="card" id="card-amplifier" data-group="electronics" href="#amplifier"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#60be94" stroke="none" opacity=".27" points="0,148 0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1 360,148"/><polyline stroke-width="2.2" points="0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1"/></svg><div class="desc"><div class="meta">RF design</div><h3>3 GHz amplifier design</h3><p>A 40 Ω gate resistor stabilised the transistor at the design frequency. The complete circuit simulated 15.6 dB gain.</p><div class="tags"><span>Cadence AWR</span><span>RF</span><b>↗</b></div></div></a>
+<a class="card" id="card-logic" data-group="electronics code" href="#logic"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><rect x="139" y="33" width="82" height="82" rx="6" fill="#87aee0"/><rect x="147" y="41" width="66" height="66" rx="4" fill="#e0eafa"/><circle cx="157" cy="51" r="3" fill="#274c84"/><path d="M152 16v17m0 82v17M95 74h44m82 0h44"/><path d="M160 16v17m0 82v17M95 82h44m82 0h44"/><path d="M168 16v17m0 82v17M95 90h44m82 0h44"/><path d="M176 16v17m0 82v17M95 98h44m82 0h44"/><path d="M184 16v17m0 82v17M95 106h44m82 0h44"/><path d="M192 16v17m0 82v17M95 114h44m82 0h44"/><path d="M200 16v17m0 82v17M95 122h44m82 0h44"/><path d="M208 16v17m0 82v17M95 130h44m82 0h44"/></svg><div class="desc"><div class="meta">Digital design</div><h3>From CMOS gates to FPGA timing</h3><p>We analysed gate delays and verified an 8-bit counter, including wraparound, reset and post-route timing.</p><div class="tags"><span>VHDL</span><span>NGspice</span><span>Vivado</span><b>↗</b></div></div></a>
+<a class="card" id="card-rf" data-group="electronics" href="#rf"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#e69759" stroke="none" opacity=".27" points="0,148 0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1 360,148"/><polyline stroke-width="2.2" points="0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1"/></svg><div class="desc"><div class="meta">Laboratory series</div><h3>Microwave measurements</h3><p>Eight experiments on transmission lines, resonators, passive networks and nonlinear RF components.</p><div class="tags"><span>VNA</span><span>MATLAB</span><b>↗</b></div></div></a>
+<a class="card" id="card-wireless" data-group="electronics" href="#wireless"><svg aria-hidden="true" viewBox="0 0 360 148" color="#006758" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#d9efe6" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><path d="M173 64q-11 10 0 20 M187 64q11 10 0 20"/><path d="M159 53q-24 21 0 42 M201 53q24 21 0 42"/><path d="M145 42q-37 32 0 64 M215 42q37 32 0 64"/><path d="M131 31q-50 43 0 86 M229 31q50 43 0 86"/></svg><div class="desc"><div class="meta">Digital communications</div><h3>Noise and interference in wireless links</h3><p>I used eye diagrams, constellations and spectrograms to trace decoding errors across three link simulations.</p><div class="tags"><span>QAM</span><span>Bluetooth</span><span>Wi-Fi</span><b>↗</b></div></div></a>
+<a class="card" id="card-pll" data-group="electronics" href="#pll"><svg aria-hidden="true" viewBox="0 0 360 148" color="#274c84" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#e0eafa" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><polygon fill="#87aee0" stroke="none" opacity=".27" points="0,148 0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1 360,148"/><polyline stroke-width="2.2" points="0.0,71.6 3.0,69.0 6.0,67.8 9.0,67.7 12.0,68.6 15.0,70.1 18.0,71.8 21.0,73.3 24.0,74.3 27.0,74.7 30.0,74.2 33.0,73.0 36.0,71.2 39.0,69.1 42.0,67.1 45.0,65.7 48.0,65.2 51.0,66.1 54.0,68.4 57.0,72.3 60.0,77.7 63.0,84.3 66.0,91.8 69.0,99.7 72.0,107.2 75.0,113.9 78.0,119.2 81.0,122.7 84.0,124.0 87.0,123.1 90.0,119.9 93.0,114.9 96.0,108.4 99.0,101.0 102.0,93.2 105.0,85.8 108.0,79.3 111.0,74.2 114.0,70.7 117.0,69.1 120.0,69.2 123.0,70.9 126.0,73.8 129.0,77.4 132.0,81.2 135.0,84.8 138.0,87.6 141.0,89.4 144.0,90.0 147.0,89.3 150.0,87.4 153.0,84.7 156.0,81.5 159.0,78.3 162.0,75.3 165.0,73.1 168.0,71.8 171.0,71.7 174.0,72.7 177.0,74.7 180.0,77.5 183.0,80.7 186.0,83.8 189.0,86.5 192.0,88.4 195.0,89.2 198.0,88.8 201.0,87.1 204.0,84.4 207.0,81.0 210.0,77.3 213.0,73.7 216.0,70.8 219.0,69.1 222.0,68.9 225.0,70.5 228.0,73.8 231.0,78.9 234.0,85.4 237.0,92.8 240.0,100.5 243.0,108.0 246.0,114.7 249.0,119.9 252.0,123.2 255.0,124.3 258.0,123.2 261.0,119.9 264.0,114.7 267.0,108.1 270.0,100.5 273.0,92.7 276.0,85.1 279.0,78.3 282.0,72.7 285.0,68.7 288.0,66.2 291.0,65.3 294.0,65.7 297.0,67.1 300.0,69.0 303.0,71.2 306.0,73.0 309.0,74.4 312.0,74.9 315.0,74.7 318.0,73.7 321.0,72.3 324.0,70.6 327.0,69.0 330.0,68.0 333.0,67.9 336.0,69.0 339.0,71.3 342.0,74.9 345.0,79.6 348.0,85.1 351.0,91.0 354.0,96.9 357.0,102.0 360.0,106.1"/></svg><div class="desc"><div class="meta">RF instrumentation</div><h3>Frequency synthesis and mixing</h3><p>I measured third-order distortion and compared PLL simulations with a programmable synthesiser board.</p><div class="tags"><span>PLL</span><span>Mixers</span><b>↗</b></div></div></a>
+<a class="card" id="card-maintenance" data-group="industrial" href="#maintenance"><svg aria-hidden="true" viewBox="0 0 360 148" color="#91522b" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="360" height="148" fill="#f8e9d8" stroke="none"/><path opacity=".075" d="M0 0v148M0 0h360"/><path opacity=".075" d="M18 0v148M0 18h360"/><path opacity=".075" d="M36 0v148M0 36h360"/><path opacity=".075" d="M54 0v148M0 54h360"/><path opacity=".075" d="M72 0v148M0 72h360"/><path opacity=".075" d="M90 0v148M0 90h360"/><path opacity=".075" d="M108 0v148M0 108h360"/><path opacity=".075" d="M126 0v148M0 126h360"/><path opacity=".075" d="M144 0v148M0 144h360"/><path opacity=".075" d="M162 0v148M0 162h360"/><path opacity=".075" d="M180 0v148M0 180h360"/><path opacity=".075" d="M198 0v148M0 198h360"/><path opacity=".075" d="M216 0v148M0 216h360"/><path opacity=".075" d="M234 0v148M0 234h360"/><path opacity=".075" d="M252 0v148M0 252h360"/><path opacity=".075" d="M270 0v148M0 270h360"/><path opacity=".075" d="M288 0v148M0 288h360"/><path opacity=".075" d="M306 0v148M0 306h360"/><path opacity=".075" d="M324 0v148M0 324h360"/><path opacity=".075" d="M342 0v148M0 342h360"/><path opacity=".075" d="M360 0v148M0 360h360"/><rect x="114" y="20" width="19" height="19" fill="currentColor" opacity="0.5"/><rect x="114" y="42" width="19" height="19" fill="currentColor" opacity="0.4166666666666667"/><rect x="114" y="64" width="19" height="19" fill="currentColor" opacity="0.3333333333333333"/><rect x="114" y="86" width="19" height="19" fill="currentColor" opacity="0.25"/><rect x="114" y="108" width="19" height="19" fill="currentColor" opacity="0.16666666666666666"/><rect x="136" y="20" width="19" height="19" fill="currentColor" opacity="0.5833333333333334"/><rect x="136" y="42" width="19" height="19" fill="currentColor" opacity="0.5"/><rect x="136" y="64" width="19" height="19" fill="currentColor" opacity="0.4166666666666667"/><rect x="136" y="86" width="19" height="19" fill="currentColor" opacity="0.3333333333333333"/><rect x="136" y="108" width="19" height="19" fill="currentColor" opacity="0.25"/><rect x="158" y="20" width="19" height="19" fill="currentColor" opacity="0.6666666666666666"/><rect x="158" y="42" width="19" height="19" fill="currentColor" opacity="0.5833333333333334"/><rect x="158" y="64" width="19" height="19" fill="currentColor" opacity="0.5"/><rect x="158" y="86" width="19" height="19" fill="currentColor" opacity="0.4166666666666667"/><rect x="158" y="108" width="19" height="19" fill="currentColor" opacity="0.3333333333333333"/><rect x="180" y="20" width="19" height="19" fill="currentColor" opacity="0.75"/><rect x="180" y="42" width="19" height="19" fill="currentColor" opacity="0.6666666666666666"/><rect x="180" y="64" width="19" height="19" fill="currentColor" opacity="0.5833333333333334"/><rect x="180" y="86" width="19" height="19" fill="currentColor" opacity="0.5"/><rect x="180" y="108" width="19" height="19" fill="currentColor" opacity="0.4166666666666667"/><rect x="202" y="20" width="19" height="19" fill="currentColor" opacity="0.8333333333333334"/><rect x="202" y="42" width="19" height="19" fill="currentColor" opacity="0.75"/><rect x="202" y="64" width="19" height="19" fill="currentColor" opacity="0.6666666666666666"/><rect x="202" y="86" width="19" height="19" fill="currentColor" opacity="0.5833333333333334"/><rect x="202" y="108" width="19" height="19" fill="currentColor" opacity="0.5"/><rect x="224" y="20" width="19" height="19" fill="currentColor" opacity="0.9166666666666666"/><rect x="224" y="42" width="19" height="19" fill="currentColor" opacity="0.8333333333333334"/><rect x="224" y="64" width="19" height="19" fill="currentColor" opacity="0.75"/><rect x="224" y="86" width="19" height="19" fill="currentColor" opacity="0.6666666666666666"/><rect x="224" y="108" width="19" height="19" fill="currentColor" opacity="0.5833333333333334"/></svg><div class="desc"><div class="meta">Maintenance planning</div><h3>Laboratory risk assessment</h3><p>We classified 49 hazard entries and budgeted annual maintenance for 80 instruments across 20 workstations.</p><div class="tags"><span>Fault trees</span><span>Cost analysis</span><b>↗</b></div></div></a>
+</div></section>
+<section class="section about" id="about"><h2>About me</h2><div><p>I’m an electronics engineer based in Berlin. I earned my MSc in Electronics Engineering at Sapienza University of Rome in 2026 after studying Electrical Engineering at Shahid Chamran University of Ahvaz.</p><p>My work connects electricity markets and control systems. I use Python to simulate energy storage, train controllers and compare their decisions with simple trading rules. My electronics projects cover RF measurements, digital logic and embedded sensing.</p><p>English C1 · German B1+</p><div class="buttons"><a href="research.html" class="btn">Research profile ↗</a><a class="btn light" href="tu-delft/#demo">Heating control demo ↗</a></div></div></section></div>
+<article hidden class="case" id="case-thesis"><a class="back" href="#projects">← Projects</a><h1>Deep Reinforcement Learning for Degradation-Aware Energy Storage Arbitrage under Electricity Price Uncertainty</h1>
+<p>July 2026 · Advisors Antonello Rizzi and Enrico De Santis</p>
+<p>When does an electricity price difference justify cycling a battery? I developed a continuous battery controller and compared two learning algorithms, Soft Actor-Critic (SAC) and Twin Delayed Deep Deterministic Policy Gradient (TD3), with a threshold rule and a continuous heuristic. I used day-ahead price data from Italy’s Calabria bidding zone and modelled buying at 5% above the reference price and selling at 5% below it.</p>
+<p>I trained each configuration for 20,000 steps. The experiments compared three ways of accounting for battery wear, ranging from no wear penalty to linear throughput costs and depth-of-discharge weighting.</p>
+<p><strong>The choice of price model changed which controller performed best.</strong> TD3 led on empirical scenarios and SAC led on hybrid autoregressive scenarios across all three wear settings. The table shows mean net reward for the depth-weighted setting, Model C.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Price scenarios</th>
+<th style="text-align: right;">TD3</th>
+<th style="text-align: right;">SAC</th>
+<th style="text-align: right;">Threshold rule</th>
+<th style="text-align: right;">Continuous heuristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empirical</td>
+<td style="text-align: right;">4,937.68</td>
+<td style="text-align: right;">4,568.93</td>
+<td style="text-align: right;">3,770.27</td>
+<td style="text-align: right;">691.53</td>
+</tr>
+<tr>
+<td>Hybrid autoregressive</td>
+<td style="text-align: right;">838.75</td>
+<td style="text-align: right;">1,094.28</td>
+<td style="text-align: right;">918.25</td>
+<td style="text-align: right;">726.24</td>
+</tr>
+</tbody>
+</table></div>
+<p>The leading controller exceeded the stronger heuristic by 31.0% on empirical scenarios and 19.2% on hybrid scenarios. TD3 fell below both heuristics on hybrid scenarios with a linear wear penalty. These simulated rewards measure policy performance under the specified price and wear assumptions.</p>
+<p><em>Source — Master’s thesis, Chapter 6, pp. 66–67.</em></p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#microgrid">Next project →</a></div></article>
+<article hidden class="case" id="case-microgrid"><a class="back" href="#projects">← Projects</a><h1>A Reinforcement Learning Model for Microgrid Energy Management under Uncertainty and Battery Degradation</h1>
+<p>Gianluca Ferro, Alessio Orlandi, <strong>Mohammad Ali Sherafat</strong>, Enrico De Santis and Antonello Rizzi</p>
+<p>18th International Joint Conference on Computational Intelligence (IJCCI 2026) · Angers, France · <a href="https://iris.uniroma1.it/handle/11573/1777890">Sapienza research record</a></p>
+<p>Can a household reduce its combined electricity and battery wear costs by using forecasts of solar generation and demand? I implemented PPO training and evaluation. We evaluated a Proximal Policy Optimization (PPO) controller against rule-based control and model predictive control (MPC). The residential simulation used 15-minute Open Power System Data records and forecast horizons of 3, 6, 12 and 24 hours.</p>
+<p><strong>Lower battery wear offset a higher grid bill.</strong> With a 24-hour forecast and a wear weight of 0.50, PPO with noisy forecasts incurred €1,000.64 in total cost, compared with €1,118.29 for MPC with perfect forecasts. PPO spent €256.74 more on grid energy but reduced estimated wear costs by €374.39. The resulting €117.65 saving was 10.5% of the MPC total.</p>
+<p>The size of the benefit depended on the forecast horizon and wear weight. At the same horizon with a weight of 0.90, the cost reduction was 1.1%.</p>
+<p><em>Source — Conference manuscript, Table 2. Costs include grid operation and estimated battery wear.</em></p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#dispatch">Next project →</a></div></article>
+<article hidden class="case" id="case-dispatch"><a class="back" href="#projects">← Projects</a><h1>Battery arbitrage on PJM real-time prices</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/PJM_Battery_Benchmark">Source on GitHub ↗</a><a download href="code/PJM_Battery_Benchmark/README.md" class="btn light">README ↓</a></div><section class="demo"><div class="row"><strong>Replay 48 hours</strong><button id="reset" class="filter">Reset</button></div><p>PJM · 7–8 January 2005 · USD/MWh</p>
+<div class="bar"><label>Buy at or below <output id="buyValue"></output><input aria-label="Buy threshold" type="range" min="10" max="98" value="34" id="buy"></label><label>Sell at or above <output id="sellValue"></output><input aria-label="Sell threshold" type="range" min="11" max="99" value="64" id="sell"></label></div>
+<svg id="plot" viewBox="0 0 640 215" role="img" aria-label="Hourly prices and simulated trades"></svg>
+<p><b style="color:#00765c">● Charge</b> &nbsp; <b style="color:#a44920">■ Discharge</b> &nbsp; Dashed lines show the thresholds.</p>
+<div class="row" aria-live="polite"><div>Cash flow<br><output id="cash"></output></div><div>Trades<br><output id="trades"></output></div><div>DP reference<br><output>$96.61</output></div></div>
+<p>The 1 MWh battery starts full. Each direction is 90% efficient. The final hour sells any remaining energy. Cash flow includes that initial inventory and excludes wear and fees. Changing thresholds here uses hindsight.</p></section>
+
+<h2>Quick start with synthetic prices</h2>
+<p>From this folder with Python 3.12, use a fresh virtual environment. The example creates an artificial hourly price series with a fixed seed. It exercises the code without distributing the original PJM workbook. Results below refer to the historical study, so the example will give different numbers.</p>
+<pre><code class="language-sh">python -m pip install -r requirements.txt
+python -m unittest
+python sample.py
+python benchmark.py example.xlsx
+</code></pre>
+<p>Mohammad Ali Sherafat · Milestone 0</p>
+<p>How much does a threshold strategy gain from knowing the evaluation period during tuning? This benchmark separates historical calibration from dispatch on subsequent prices. It compares a threshold search, tabular backward dynamic programming (DP) and regression-based backward approximate dynamic programming (ADP).</p>
+<h2>Run</h2>
+<p>With Python 3.10+ and the supplied workbook, run from this directory</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest
+python benchmark.py "Parameters(6).xlsx"
+</code></pre>
+<p>The workbook is separate. Only the first 192 hourly PJM RT LMP values in Raw Data are used. The script writes evaluation.csv in the current directory. Hour 0 is the first test hour. Price is USD/MWh.</p>
+<h2>Results</h2>
+<p>The full-sample threshold search reproduces $331.71 at buy 34 and sell 47. This descriptive result uses future information. For the chronological test, calibration uses January 1–6, 2005 and evaluation uses January 7–8. Training selects 34 and 64 from 4,005 valid threshold pairs.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Test cash flow</th>
+<th style="text-align: right;">Charges</th>
+<th style="text-align: right;">Discharges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threshold</td>
+<td style="text-align: right;">$92.48</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>DP</td>
+<td style="text-align: right;">$96.61</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ADP</td>
+<td style="text-align: right;">$96.61</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three sold the initial inventory at $107.34/MWh. The threshold method then spent $34.00 recharging and recovered $29.87 at mandatory liquidation. Both DP methods made identical decisions on this short sample. A single price spike dominates these results. Longer rolling evaluations across seasons are needed before ranking strategies.</p>
+<h2>Model and scope</h2>
+<p>Each run starts with 1 MWh in a 1 MWh battery. Charge and discharge efficiencies are each 90%, giving 81% round-trip efficiency. Only empty and full states are allowed. The battery ends empty. Cash flow excludes initial inventory cost, transaction fees, degradation and capital costs. It is not net profit.</p>
+<p>Both DP policies use a 50-bin distribution of hourly price changes from training only. Future prices are clipped to the training range. Tabular DP interpolates marginal stored energy values on a grid with spacing up to $0.30/MWh. ADP fits a separate least-squares model per hour using price, energy, their product, squared price and an intercept. It samples 200 states per step with seed 42 and integrates over all price-change bins.</p>
+<p>This standalone reimplementation standardizes time indexing, efficiency conventions and terminal liquidation. It replaces Colab module generation and random subsampling of price shocks. The original report's DP and ADP figures describe a different experiment. The DRL agent is a later research objective.</p>
+<p>Baseline acknowledged in the milestone report — <a href="https://github.com/wbpowell328/stochastic-optimization/tree/master/EnergyStorage_I">EnergyStorage_I</a>.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#solar">Next project →</a></div></article>
+<article hidden class="case" id="case-solar"><a class="back" href="#projects">← Projects</a><h1>Battery arbitrage with solar exports and daily demand charges</h1>
+<p><strong>Mohammad Ali Sherafat · Sapienza University of Rome</strong><br />
+Supervisor · Prof. Antonello Rizzi</p>
+<p>Can a battery operator reduce demand charges without lowering the largest grid import? In this simulation, increasing the demand charge led the controller to skip some charging opportunities. The average daily peak fell by 44%, while the largest import stayed unchanged.</p>
+<h2>System and control strategy</h2>
+<p>I developed a discrete battery model with three decisions each hour — charge to full, discharge the stored energy, or hold. I searched for buy and sell price thresholds that maximized the trading reward after accounting for charging and discharging losses. The model tracks the highest grid import each day and applies the demand tariff to that peak. Exports do not incur the charge.</p>
+<p>I extended the model with a 5 kWp solar installation in Rome, a 10 kWh battery base and two PVGIS configurations. One used a baseline fixed tilt. The other used the fixed orientation selected to maximize annual generation. The simulation excluded household demand so I could isolate the effects of battery trading and solar exports.</p>
+<h2>Why average and maximum peaks diverged</h2>
+<p>The following results use baseline fixed tilt. Imports are in normalized model units. Net reward includes energy trading, solar export revenue and daily demand charges, before any battery wear penalty.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Demand charge coefficient</th>
+<th style="text-align: right;">Buy / sell thresholds</th>
+<th style="text-align: right;">Average daily peak</th>
+<th style="text-align: right;">Highest peak</th>
+<th style="text-align: right;">Net reward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">612.36</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">0.819</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">575.52</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">44 / 45</td>
+<td style="text-align: right;">0.819</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">538.68</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">54 / 60</td>
+<td style="text-align: right;">0.456</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">482.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the coefficient doubled from 10 to 20, average daily peak import fell from 0.819 to 0.456. The controller could avoid a charging event, but it could not spread a full charge over several hours. For a site facing a hard import limit, a useful next test would allow partial charging and impose an explicit power cap.</p>
+<h2>Solar orientation and trading revenue</h2>
+<p>At a demand coefficient of 10, the PVGIS-selected orientation raised solar export revenue from 143.89 to 156.41 and net reward from 538.68 to 557.73, a 3.5% increase. Both orientations selected the same 44 / 45 thresholds. The orientation changed the economics without changing the selected trading rule in this comparison.</p>
+<h2>Battery wear and operating decisions</h2>
+<p>I tracked reversals in state of charge and assigned a wear cost to each half-cycle. The model links the cost to depth of discharge and reoptimizes the thresholds at five penalty weights. With an empty-or-full battery, the model primarily measures cycling frequency. Evaluating shallow versus deep cycling requires intermediate charge levels.</p>
+<h2>Evidence and limits</h2>
+<p>The values come from the Part II demand-charge sensitivity table. They describe a controlled simulation, not measured customer bill savings. The Part III window comparison shows zero grid imports in four of five windows at a penalty weight of 12,400. More active trading windows would help test whether the policy ranking holds under different prices.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#calabria">Next project →</a></div></article>
+<article hidden class="case" id="case-calabria"><a class="back" href="#projects">← Projects</a><h1>Day-ahead price scenarios for Calabria</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/Calabria">Source on GitHub ↗</a><a download href="code/Calabria/README.md" class="btn light">README ↓</a></div>
+<p>I created two datasets using day-ahead prices from the Calabria bidding zone, sourced from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a>. Each matrix contains 100 simulated paths of 1,920 steps. The question for battery control is how often a change in price creates a trading opportunity.</p>
+<h2>How the paths differ</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Price statistic</th>
+<th style="text-align: right;">Empirical</th>
+<th style="text-align: right;">Hybrid autoregressive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td style="text-align: right;">114.99</td>
+<td style="text-align: right;">111.17</td>
+</tr>
+<tr>
+<td>Standard deviation</td>
+<td style="text-align: right;">31.91</td>
+<td style="text-align: right;">38.02</td>
+</tr>
+<tr>
+<td>Minimum</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">41.66</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td style="text-align: right;">289.00</td>
+<td style="text-align: right;">222.67</td>
+</tr>
+<tr>
+<td>Mean absolute change per step</td>
+<td style="text-align: right;">26.64</td>
+<td style="text-align: right;">10.76</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hybrid paths had greater overall dispersion but smaller changes from one step to the next. A controller tuned on the empirical series therefore faces different short-term trading opportunities on the hybrid series. Both matrices contained 100 distinct paths and no missing or infinite observations.</p>
+<h2>Reproduce the checks</h2>
+<p>Install NumPy and pandas. The audit accepts one numeric column per path with a header row. The original market files are separate. The tests use small in-memory examples.</p>
+<pre><code>python -m unittest
+python audit.py empirical_scenarios.csv hybrid_transformed_ar_scenarios.csv
+</code></pre><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#wear">Next project →</a></div></article>
+<article hidden class="case" id="case-wear"><a class="back" href="#projects">← Projects</a><h1>Battery arbitrage under transaction costs and cycle wear</h1>
+<p><strong>Mohammad Ali Sherafat · Energy storage and reinforcement learning</strong></p>
+<p>When is an electricity price spread worth another battery cycle? I compared battery trading strategies that account for wear in three different ways. I then used rainflow counting to examine the depth and frequency of cycles each strategy produced.</p>
+<h2>Experiment</h2>
+<p>I used Italian day-ahead electricity prices from the Calabria bidding zone to study two types of simulated markets. Empirical sampling draws on observed prices. A hybrid autoregressive model captures how prices depend on recent market conditions.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Experiment design</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price scenarios</td>
+<td>100 empirical and 100 hybrid autoregressive paths</td>
+</tr>
+<tr>
+<td>Path length</td>
+<td>1,920 time steps</td>
+</tr>
+<tr>
+<td>Split per scenario family</td>
+<td>70 training, 15 validation and 15 test paths</td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td>Soft Actor-Critic (SAC), Twin Delayed Deep Deterministic Policy Gradient (TD3), threshold and continuous price rules</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>720 records across three wear models, including repeated runs on the same test paths</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How the controller accounts for wear</h2>
+<p>The controller observes stored energy, the current price and the fraction of the episode elapsed. It chooses how much energy to buy or sell within the battery’s operating limits. Trading fees apply to energy exchanged with the grid. Wear penalties apply to energy moved through the battery. Separating the two accounts for energy lost during charging and discharging.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wear model</th>
+<th>What the controller pays for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · No wear penalty</td>
+<td>Trading costs only, plus the shared end-of-episode inventory penalty</td>
+</tr>
+<tr>
+<td>B · Linear</td>
+<td>An additional cost proportional to battery energy throughput</td>
+</tr>
+<tr>
+<td>C · Quadratic</td>
+<td>An additional cost proportional to squared battery throughput per step</td>
+</tr>
+</tbody>
+</table></div>
+<p>After each run, I used rainflow counting on the state-of-charge history to identify shallow and deep cycles. This provides a separate check on whether a trading strategy changes cycling behavior. The wear penalties are modelling assumptions, not measurements of battery lifetime.</p>
+<h2>What the simulations showed</h2>
+<p>For TD3, the quadratic model had the highest average reward on empirical scenarios and the lowest on hybrid autoregressive scenarios. Each table entry combines three training seeds and 15 test paths.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>TD3 mean reward</th>
+<th style="text-align: right;">Empirical</th>
+<th style="text-align: right;">Hybrid autoregressive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · No wear penalty</td>
+<td style="text-align: right;">2,254.75</td>
+<td style="text-align: right;">327.92</td>
+</tr>
+<tr>
+<td>B · Linear</td>
+<td style="text-align: right;">2,256.12</td>
+<td style="text-align: right;">315.56</td>
+</tr>
+<tr>
+<td>C · Quadratic</td>
+<td style="text-align: right;">2,265.85</td>
+<td style="text-align: right;">308.65</td>
+</tr>
+</tbody>
+</table></div>
+<p>Variation across runs was large compared with the differences between these averages. Each model also uses a different wear penalty, so the scores alone cannot establish which strategy delivers the highest net profit.</p>
+<h2>Next experiment</h2>
+<p>Replay every controller on the same test paths and price its trades using one shared cycle-cost model. Compare cash flow after fees, ending energy, and cycle depth on each matched path. This would show whether a controller preserves more value under a common accounting rule.</p>
+<p><strong>Tools</strong> · Python, Gymnasium, Stable-Baselines3, NumPy, pandas, Matplotlib, rainflow</p>
+<p><strong>Market data</strong> · <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a> · Italy, Calabria · 2025</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#control">Next project →</a></div></article>
+<article hidden class="case" id="case-control"><a class="back" href="#projects">← Projects</a><h1>Microgrid energy management with PPO, SAC and TD3</h1>
+<p><strong>Mohammad Ali Sherafat · Reinforcement learning · Solar PV · Battery dispatch</strong></p>
+<p>How much battery use is worth the wear when a microgrid can also buy and sell electricity? I compared three controllers over 11,711 simulation steps using the same demand and solar generation profiles. All three met the full load with no reported curtailment. Their costs differed because they used the battery and the grid differently.</p>
+<h2>What drove the cost difference?</h2>
+<p>Soft Actor-Critic (SAC) achieved the lowest net operating cost in this run. Compared with Proximal Policy Optimization (PPO), SAC reduced the net grid bill by €31.58 and estimated battery wear by €27.08. Together these explain the €58.67 difference in reported total reward, within rounding.</p>
+<p>Twin Delayed Deep Deterministic Policy Gradient (TD3) recorded the highest export revenue and the lowest estimated wear. Its higher import bill outweighed both advantages. SAC spent €46.07 less on imports while earning €9.94 less on exports and incurring €7.34 more in estimated wear. The net advantage was €28.79.</p>
+<h2>Simulation results</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">PPO</th>
+<th style="text-align: right;">SAC</th>
+<th style="text-align: right;">TD3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net operating cost (€)</td>
+<td style="text-align: right;">525.05</td>
+<td style="text-align: right;">466.38</td>
+<td style="text-align: right;">495.17</td>
+</tr>
+<tr>
+<td>Grid import cost (€)</td>
+<td style="text-align: right;">644.41</td>
+<td style="text-align: right;">616.70</td>
+<td style="text-align: right;">662.77</td>
+</tr>
+<tr>
+<td>Export revenue (€)</td>
+<td style="text-align: right;">153.98</td>
+<td style="text-align: right;">157.86</td>
+<td style="text-align: right;">167.80</td>
+</tr>
+<tr>
+<td>Estimated battery wear (€)</td>
+<td style="text-align: right;">34.62</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr>
+<td>Grid imports (kWh)</td>
+<td style="text-align: right;">1,599.481</td>
+<td style="text-align: right;">1,557.820</td>
+<td style="text-align: right;">1,667.647</td>
+</tr>
+<tr>
+<td>Grid exports (kWh)</td>
+<td style="text-align: right;">2,109.382</td>
+<td style="text-align: right;">2,162.465</td>
+<td style="text-align: right;">2,298.666</td>
+</tr>
+<tr>
+<td>Battery charged (kWh)</td>
+<td style="text-align: right;">637.459</td>
+<td style="text-align: right;">136.201</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>Battery discharged (kWh)</td>
+<td style="text-align: right;">522.369</td>
+<td style="text-align: right;">115.854</td>
+<td style="text-align: right;">6.038</td>
+</tr>
+</tbody>
+</table></div>
+<p>Net operating cost is the negative of reported total reward. It combines imports, export credits and modelled battery wear. Displayed components may differ from totals by €0.01 due to rounding.</p>
+<h2>What I would test next</h2>
+<p>TD3 discharged 6.038 kWh without charging. To compare the controllers fairly, I would verify starting and ending state of charge and account for any difference in stored energy. I would also repeat training with several random seeds and evaluate each policy on the same unseen demand and solar profiles. This would show whether SAC’s advantage persists across operating conditions.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#load">Next project →</a></div></article>
+<article hidden class="case" id="case-load"><a class="back" href="#projects">← Projects</a><h1>Estimating electricity demand from weather in Rome</h1>
+<p><strong>Energy systems · Applied machine learning · June 2024</strong><br />
+Mohammad Ali Sherafat, Bahadir Alp Cinar and Mert Arik</p>
+<p>How closely can weather and calendar data explain changes in electricity demand? We used 360 days of weather data from Rome to model a Zone 1 electricity consumption series. Both regression models explained about 90% of the variation in their respective random test samples.</p>
+<h2>Modelling approach</h2>
+<p>We used temperature, humidity, wind speed and two diffuse radiation variables alongside time information. We fitted a linear regression using a timestamp and trained a 100-tree random forest using calendar features extracted from that timestamp. We excluded all three consumption columns from the predictors and saved the fitted forest with Joblib for reuse.</p>
+<p>In a separate experiment, we trained a long short-term memory (LSTM) network to predict weather variables from sequences of ten observations. This addressed a practical question for load forecasting — how to obtain weather inputs for future periods.</p>
+<h2>Reported Zone 1 results</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Random train/test split</th>
+<th style="text-align: right;">Test R²</th>
+<th style="text-align: right;">Mean absolute error in dataset units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear regression</td>
+<td style="text-align: right;">80/20</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">626.7</td>
+</tr>
+<tr>
+<td>Random forest</td>
+<td style="text-align: right;">90/10</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">874.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The linear model had a lower mean absolute error on its test sample. The models used different test sets, so these results cannot establish which model would perform better over the same future period.</p>
+<p>The study documents a temperature- and humidity-based formula for estimating consumption. This makes the origin of the target important when interpreting model fit. Validation against independently metered demand remains an open step.</p>
+<h2>Next experiment</h2>
+<p>For a day-ahead test, train both models on the same historical window and predict the following day using only weather forecasts available at the time. Advance the window one day at a time and compare both models with a simple baseline that repeats demand from the same time one week earlier. Report overall error and peak-hour error separately to assess how well each approach supports battery scheduling.</p>
+<p><strong>Tools</strong> · Python, pandas, NumPy, scikit-learn, Matplotlib, Joblib</p>
+<p><strong>Project report</strong> · <em>Energy Consumption Prediction by Using Machine Learning</em>, 20 June 2024, Figures 9–10 and 13–14.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#gym">Next project →</a></div></article>
+<article hidden class="case" id="case-gym"><a class="back" href="#projects">← Projects</a><h1>Continuous battery dispatch on PJM real-time prices</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/PJM_Continuous_Battery_Env">Source on GitHub ↗</a><a download href="code/PJM_Continuous_Battery_Env/README.md" class="btn light">README ↓</a></div>
+<h2>Quick start with synthetic prices</h2>
+<p>From this folder with Python 3.12, use a fresh virtual environment. The example creates an artificial hourly price series with a fixed seed. It exercises the code without distributing the original PJM workbook. Results below refer to the historical study, so the example will give different numbers.</p>
+<pre><code class="language-sh">python -m pip install -r requirements.txt
+python -m unittest
+python sample.py
+python evaluate.py example.xlsx
+</code></pre>
+<p>Mohammad Ali Sherafat · Milestone 1</p>
+<p>This Gymnasium environment evaluates continuous power requests. The two benchmark controllers use random actions and percentile thresholds. No trained agent is included.</p>
+<h2>Reproduce the experiment</h2>
+<p>Use Python 3.12 and the original workbook (supplied separately). Run in this directory.</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest -v
+python evaluate.py "Parameters(7).xlsx"
+</code></pre>
+<p>The script regenerates the three CSV files from the first 192 PJM RT LMP prices in the Raw Data sheet. Each row represents one hour. All episodes start empty, as in the two milestone scripts. This overrides R0=1 and T=195 in the workbook. The initial inventory and power limits differ from Milestone 0, so results are not directly comparable.</p>
+<h2>Dispatch and settlement</h2>
+<p>The observation contains stored MWh and the current price in USD/MWh. The action is a one-element array in MW, positive for import. The default 1 MWh battery can import or export up to 0.1 MW. Each direction has 90% efficiency (81% round trip). The simulator limits requested power to feasible power before calculating both energy and cash flow. A positive grid input of E adds 0.9 E to storage. Delivering E consumes E/0.9. The final price is settled once. No inventory is liquidated automatically.</p>
+<p>The price observation has unbounded limits so the agent cannot infer future sample extrema. Gymnasium's checker warns about these limits. Input prices must still be finite. For shorter intervals set dt in hours and provide the corresponding price series.</p>
+<h2>Results</h2>
+<p>The threshold controller requests full charging power at or below the 30th percentile and full discharging power at or above the 70th percentile. Otherwise it holds.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Threshold calibration</th>
+<th>Evaluation</th>
+<th style="text-align: right;">Cash flow</th>
+<th style="text-align: right;">Ending MWh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reference.csv</td>
+<td>Hours 1–192</td>
+<td>Hours 1–192</td>
+<td style="text-align: right;">$100.13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>holdout.csv</td>
+<td>Hours 1–144</td>
+<td>Hours 145–192</td>
+<td style="text-align: right;">$23.73</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>random.csv</td>
+<td>Uniform actions, seeds 0–99</td>
+<td>Hours 145–192</td>
+<td style="text-align: right;">−$13.64 mean</td>
+<td style="text-align: right;">0.184 mean</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original report's $108.33 is reproducible with the historical implementation, which settled requested power even when the battery could only partially fill the order and skipped the last interval. The reference run retains full-sample calibration for comparison. Only the holdout separates calibration and evaluation. The random runs use the same price path and vary the actions. Cash flow excludes remaining inventory value, fees, degradation and capital costs. These short simulations do not establish expected profitability.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#scenarios">Next project →</a></div></article>
+<article hidden class="case" id="case-scenarios"><a class="back" href="#projects">← Projects</a><h1>How do simulated PJM prices change battery trading returns?</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/PJM_Price_Scenarios">Source on GitHub ↗</a><a download href="code/PJM_Price_Scenarios/README.md" class="btn light">README ↓</a></div>
+<h2>Quick start with synthetic prices</h2>
+<p>From this folder with Python 3.12, use a fresh virtual environment. The example creates an artificial hourly price series with a fixed seed. It exercises the code without distributing the original PJM workbook. Results below refer to the historical study, so the example will give different numbers.</p>
+<pre><code class="language-sh">python -m pip install -r requirements.txt
+python -m unittest
+python sample.py
+python scenarios.py example.xlsx
+</code></pre>
+<p>Mohammad Ali Sherafat · Milestone 2</p>
+<p>This experiment holds a threshold controller fixed and varies the price generator. It uses PJM real-time prices, separate from the Italian day-ahead scenarios.</p>
+<h2>Reproduce</h2>
+<p>Use Python 3.12 and the original workbook (supplied separately).</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest -v
+python scenarios.py "Parameters(7).xlsx"
+</code></pre>
+<p>The script regenerates results.csv and validation.png. Each model has its own reproducible random stream. The CSV records each path's cash flow, final inventory and price extremes. The chart shows pointwise price percentiles and cash distributions.</p>
+<h2>Experiment</h2>
+<p>The first 160 consecutive hourly observations calibrate both models and the controller. An undated numeric cell at Excel row 62259 is excluded. Each path starts at the first observed test price and covers 39 hours with 38 subsequent price changes.</p>
+<ul>
+<li>Empirical paths draw independent changes from the training increments.</li>
+<li>The AR model fits an intercept and lagged changes by least squares. Stable orders 1–24 compete on the same estimation rows using AIC. The selected order is 22. Simulation starts with known changes through the first test observation and adds Gaussian innovations. Both models accumulate changes without clipping. Long paths may drift and the short training history limits confidence in the fitted coefficients.</li>
+</ul>
+<p>The controller buys at or below 23.23 USD/MWh and sells at or above 35.206 USD/MWh. Each episode starts at 0.5 MWh. Capacity is 1 MWh, grid power is limited to 1 MW and each direction has 90% efficiency. Only feasible energy is settled. These assumptions follow the power and initial inventory settings of the Milestone 2 comparison, which differ from Milestone 1.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Price source</th>
+<th style="text-align: right;">Paths</th>
+<th style="text-align: right;">Mean cash USD</th>
+<th style="text-align: right;">5th–95th percentiles USD</th>
+<th style="text-align: right;">Mean final MWh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observed</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">21.39</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>Empirical</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">30.26</td>
+<td style="text-align: right;">−9.02 to 80.86</td>
+<td style="text-align: right;">0.478</td>
+</tr>
+<tr>
+<td>AR</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">85.41</td>
+<td style="text-align: right;">37.70 to 135.92</td>
+<td style="text-align: right;">0.068</td>
+</tr>
+</tbody>
+</table></div>
+<p>The observed cash flow falls inside the empirical range and below the AR range. AR paths ended much emptier on average, which increases cash received relative to holding inventory. Cash flow excludes remaining inventory value, capital costs, degradation and fees. These are scenario percentiles, not confidence intervals. One short historical window cannot establish which model generalizes better. Further testing should compare matched terminal inventory over multiple seasons.</p>
+<h2>Original experiment</h2>
+<p>The original notebook yielded 510.29, 465.69 and 1490.49 for observed, empirical and AR respectively. These were single 192-hour runs, with thresholds estimated from each entire episode and requested trades settled before capacity clipping. The historical episode overlapped training. The revised experiment changes the horizon, calibration and settlement together, so its values cannot be used to attribute the effect of any single change.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#agents">Next project →</a></div></article>
+<article hidden class="case" id="case-agents"><a class="back" href="#projects">← Projects</a><h1>Continuous battery trading with SAC and TD3</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/PJM_DRL_Pilot">Source on GitHub ↗</a><a download href="code/PJM_DRL_Pilot/README.md" class="btn light">README ↓</a></div>
+<h2>Quick start with synthetic prices</h2>
+<p>From this folder with Python 3.12, use a fresh virtual environment. The example creates an artificial hourly price series with a fixed seed. It exercises the code without distributing the original PJM workbook. Results below refer to the historical study, so the example will give different numbers.</p>
+<pre><code class="language-sh">python -m pip install -r requirements.txt
+python -m unittest
+python sample.py
+python experiment.py example.xlsx --steps 9600 --output example_run
+</code></pre>
+<p>Mohammad Ali Sherafat · Milestone 3</p>
+<p>Can a learned controller outperform a price threshold rule on previously unseen PJM prices? This pilot evaluates Soft Actor-Critic, Twin Delayed Deep Deterministic Policy Gradient and TD3 with training penalties for large and rapidly changing trades.</p>
+<h2>Run</h2>
+<p>Use Python 3.12 and the original PJM workbook (provided separately). The pilot ran on CPU.</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest -v
+python experiment.py "Parameters(7).xlsx" --steps 9600 --output replication
+</code></pre>
+<p>Use a fresh output directory. The default 96,000 steps is a longer experiment. The pilot uses 9,600 steps per agent and seed 42. Training generates Stable-Baselines3 checkpoints. This repository distributes the training code only. Monitor files log episode training rewards, including penalties for shaped TD3. episodes.csv records separate unpenalized evaluations. Limited steps count requests constrained by physical limits.</p>
+<h2>Pilot results</h2>
+<p>Mean cash flow in USD over 39 hourly intervals, with one observed path and 30 paths per simulated set. Controllers receive the same paths and act deterministically during evaluation.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align: right;">Observed</th>
+<th style="text-align: right;">Empirical</th>
+<th style="text-align: right;">AR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threshold</td>
+<td style="text-align: right;">12.88</td>
+<td style="text-align: right;">16.26</td>
+<td style="text-align: right;">51.38</td>
+</tr>
+<tr>
+<td>SAC</td>
+<td style="text-align: right;">12.09</td>
+<td style="text-align: right;">20.39</td>
+<td style="text-align: right;">25.68</td>
+</tr>
+<tr>
+<td>TD3</td>
+<td style="text-align: right;">−0.75</td>
+<td style="text-align: right;">18.41</td>
+<td style="text-align: right;">36.44</td>
+</tr>
+<tr>
+<td>TD3 with shaping</td>
+<td style="text-align: right;">−0.69</td>
+<td style="text-align: right;">19.15</td>
+<td style="text-align: right;">35.02</td>
+</tr>
+</tbody>
+</table></div>
+<p>SAC achieved the highest mean on empirical scenarios. The threshold rule led on AR paths and the one observed path. On the observed path SAC ended with 0.2 MWh and the others with 0.8 MWh. Cash flow excludes remaining inventory, fees and degradation. Longer rolling evaluations with matched terminal inventory and multiple training seeds are needed to compare economic value.</p>
+<h2>Design</h2>
+<p>The workbook provides 199 consecutive dated prices. The first 160 calibrate the 30th and 70th percentiles and price generators. Training uses 256 empirical and 256 autoregressive paths of 192 hours starting from the final training price. Evaluation starts at the first test price with independent simulation seeds. Both generators accumulate price changes and can drift over long horizons. The AR order is selected using AIC on common training rows.</p>
+<p>A 1 MWh battery starts half full and operates between 20% and 80% charge with a 1 MW grid limit. Import adds 90% of purchased energy. Export removes delivered energy divided by 0.9. Only feasible trades settle. Observations contain stored energy, scaled price and price change, elapsed fraction and previous executed power. The shaped variant subtracts 0.02 times squared power and 0.05 times squared power change during training only.</p>
+<h2>Historical comparison</h2>
+<p>The final Colab output is the historical reference. Earlier PDF scores differ. The historical implementation multiplied signed power by efficiency in both directions and ended before settling the final observation. Its test series included an undated value. The pilot uses corrected physics, valid hourly prices, independent training initialization, revised features, smaller networks and new weights. It is a separate experiment. No original checkpoint is required.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#monitor">Next project →</a></div></article>
+<article hidden class="case" id="case-monitor"><a class="back" href="#projects">← Projects</a><h1>Arduino Mega environmental monitor and event logger</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/Arduino_Environmental_Monitor">Source on GitHub ↗</a><a download href="code/Arduino_Environmental_Monitor/README.md" class="btn light">README ↓</a></div>
+<p><strong>Mohammad Ali Sherafat · Sapienza University of Rome · June 2025</strong><br />
+Supervised by Prof. Marco Balsi</p>
+<p>I built a prototype that gathers temperature, humidity, gas sensor signals and optical dust readings. An Arduino Mega 2560 displays measurements locally, sends them to an Android terminal via HC-05 Bluetooth and records timestamped events on an SD card. A buzzer and a servo demonstrate local responses to threshold crossings.</p>
+<h2>Design decisions</h2>
+<p>The original lab included an external supply and a battery backup path with diode isolation and regulated voltage rails. The report describes testing the switch between sources. Source selection is handled by the circuit. The included firmware does not measure battery life or manage the regulators. The report also describes an ESP8266 and ThingSpeak experiment, which is outside this Bluetooth sketch.</p>
+<p>A practical issue emerged during code review. The original loop could write an alert and then immediately label the same reading normal. The updated logger writes one status mask per record so a high temperature and a gas sensor event can be represented together. An unavailable SD card no longer stops local monitoring. Without a running clock, records retain uptime and use NA for the timestamp.</p>
+<p>The interrupt handler captures a falling edge on the MQ-2 comparator. The main loop processes the event and checks whether the signal remains low. Display changes, buzzer patterns and servo movement use elapsed time. Sensor reads, serial writes and SD access can still delay the loop. Short edge events reuse the latest analog readings.</p>
+<h2>Hardware map</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Arduino Mega connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT22</td>
+<td>D22</td>
+</tr>
+<tr>
+<td>MQ-2</td>
+<td>A0 and D3, active-low comparator</td>
+</tr>
+<tr>
+<td>MQ-7</td>
+<td>A1, analog only</td>
+</tr>
+<tr>
+<td>Optical dust sensor</td>
+<td>A5 and D7 LED control</td>
+</tr>
+<tr>
+<td>Servo and active buzzer</td>
+<td>D6 and D8 respectively</td>
+</tr>
+<tr>
+<td>HC-05</td>
+<td>Serial3, TX3 D14 and RX3 D15, 9600 baud</td>
+</tr>
+<tr>
+<td>DS1307 and 16 × 2 LCD</td>
+<td>I²C, LCD address 0x27</td>
+</tr>
+<tr>
+<td>SD card</td>
+<td>SPI, chip select D53</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Reading the data</h2>
+<p>The monitor samples every 2.2 seconds and also logs comparator events. ENV.CSV records a session-local sequence number, RTC time, uptime in milliseconds, temperature, relative humidity, three raw ADC readings and a status mask. USB serial and Bluetooth use the same field order. The LCD shows the mask in decimal. Add the values for concurrent conditions.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>No active flags</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>MQ-2 comparator input active or edge captured</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>MQ-2 reading above 200 counts</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>MQ-7 reading above 200 counts</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Dust reading above 327 counts</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Temperature above 27.5 °C</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Relative humidity above 50%</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td>Missing or invalid DHT reading</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are demonstration thresholds. Gas and dust channels are uncalibrated electrical signals. This educational prototype is unsuitable for life-safety monitoring. Persistent alerts keep the buzzer pattern active. A sensor fault alone sets a diagnostic flag. After a storage or clock failure, restore the peripheral and restart to reinitialize it.</p>
+<h2>Build and verification</h2>
+<p>The revised version compiled with Arduino CLI 1.2.2 and Arduino AVR Boards 1.8.8. Libraries used were LiquidCrystal I2C 1.1.2, DHT sensor library 1.4.7, Adafruit Unified Sensor 1.2.0, Servo 1.3.0, RTClib 2.1.4, Adafruit BusIO 1.17.4 and SD 1.3.0.</p>
+<p>Run from the project root after installing the dependencies.</p>
+<pre><code class="language-sh">arduino-cli compile --fqbn arduino:avr:mega:cpu=atmega2560 Monitor
+g++ -std=c++11 -Wall -Wextra test.cpp -o logic_test
+./logic_test
+</code></pre>
+<p>The host tests exercise the decision logic, including all 64 alert combinations, fault handling, threshold boundaries and timer rollover. The original lab report documents hardware tests on the prototype. The revised firmware still needs bench verification of I/O, timing, power switching and storage failures.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#amplifier">Next project →</a></div></article>
+<article hidden class="case" id="case-amplifier"><a class="back" href="#projects">← Projects</a><h1>Designing a 3 GHz RF amplifier in Cadence AWR</h1>
+<p><strong>Bahadir Alp Cinar, Mohammad Ali Sherafat and Nikita Bhati</strong><br />
+RF circuit design · Microwave Office · Small-signal simulation</p>
+<p>We designed a 3 GHz amplifier around the NE3210S01 transistor. The challenge was to stabilise the device while retaining enough gain after adding transmission lines, bias networks and layout parasitics. The complete circuit delivered <strong>15.6 dB of simulated forward gain at 3 GHz</strong>.</p>
+<h2>Choosing the gate resistance</h2>
+<p>The original transistor was conditionally stable at 3 GHz, so its behaviour depended on the impedances connected to its ports. We explored a series gate resistor before designing the matching networks.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Series gate resistance</th>
+<th style="text-align: right;">Rollet factor K</th>
+<th style="text-align: right;">Magnitude of Δ</th>
+<th>Stability at 3 GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Ω</td>
+<td style="text-align: right;">0.415</td>
+<td style="text-align: right;">0.519</td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td>22.62 Ω</td>
+<td style="text-align: right;">0.883</td>
+<td style="text-align: right;">0.487</td>
+<td>Conditional</td>
+</tr>
+<tr>
+<td><strong>40 Ω</strong></td>
+<td style="text-align: right;"><strong>1.242</strong></td>
+<td style="text-align: right;"><strong>0.463</strong></td>
+<td><strong>Unconditional</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The calculations use the transistor S-parameters in Table 1 of the project report and an ideal series resistor with 50 Ω reference impedances. The 40 Ω design meets both small-signal stability conditions at the design frequency, K &gt; 1 and |Δ| &lt; 1. Its calculated K agrees with the AWR simulation in Figure 3.</p>
+<h2>Matching and layout</h2>
+<p>We used Smith charts to tune two transmission-line sections at each port. We then added the bias networks, modelled parasitic effects and developed the physical layout in Microwave Office. Tracking forward transmission and reflections separately helped us evaluate the complete circuit against its design goals.</p>
+<h2>Performance and next iteration</h2>
+<p>The final response in Figure 14 shows 15.6 dB of forward gain at 3 GHz, <strong>2.4 dB below the 18 dB threshold</strong>. The optimiser targeted gain above 18 dB and input and output return losses above 20 dB from 2.95 to 3.05 GHz. The available plots do not establish that all three goals were met across the band.</p>
+<p>A follow-up simulation would sweep the gate resistance and matching-line lengths together, checking stability over a wider frequency range for each candidate. Comparing the resulting gain and return loss would show how much gain could be recovered while preserving stability.</p>
+<details>
+<summary>Reproduce the stability calculation</summary>
+
+Use the following linear magnitudes and phase angles at 3 GHz from the project report.
+
+| S₁₁ | S₂₁ | S₁₂ | S₂₂ |
+|---|---|---|---|
+| 0.935 ∠ −34.3° | 4.439 ∠ 140.3° | 0.033 ∠ 66.7° | 0.523 ∠ −25.2° |
+
+For a resistance R in ohms, set r = R/(100 + R), t = 1 − r and d = 1 − rS₁₁. Cascade the resistor with the transistor using complex arithmetic.
+
+- S′₁₁ = r + t²S₁₁/d
+- S′₂₁ = tS₂₁/d
+- S′₁₂ = tS₁₂/d
+- S′₂₂ = S₂₂ + rS₁₂S₂₁/d
+
+Calculate Δ = S′₁₁S′₂₂ − S′₁₂S′₂₁ and K = (1 − |S′₁₁|² − |S′₂₂|² + |Δ|²)/(2|S′₁₂S′₂₁|).
+
+</details><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#logic">Next project →</a></div></article>
+<article hidden class="case" id="case-logic"><a class="back" href="#projects">← Projects</a><h1>Digital Integrated System Architectures</h1><div class="buttons"><a class="btn" href="https://github.com/mohamadalisherafat-max/mohamadalisherafat-max.github.io/tree/main/code/DISA_Digital_Architectures">Source on GitHub ↗</a><a download href="code/DISA_Digital_Architectures/README.md" class="btn light">README ↓</a></div>
+<p><strong>Sapienza University of Rome · Group 13</strong><br />
+Nikita Bhati, Bahadir Alp Cinar, Christian Compagno, Mario Salurso and Mohammad Ali Sherafat</p>
+<h2>From CMOS gates to FPGA timing</h2>
+<p>We studied how transistor sizing affects logic levels and switching delay, then verified an 8-bit up/down counter and examined timing after routing on a Xilinx Artix-7 FPGA. The lab combined NGspice, VHDL, ModelSim and Vivado 2023.1.</p>
+<h3>Transistor-level experiments</h3>
+<p>The 11 netlists in <code>spice/</code> cover static CMOS and pseudo-NMOS inverters, voltage transfer curves, noise margins, NAND and NOR delay, pass-transistor logic, level restoration and transmission gates. Our lab report recorded NAND delays of 4 and 5 ps and NOR delays of 6.30 and 6.48 ps under the selected 16 nm simulation conditions. The ranges avoid assigning the wrong transition direction because the original measurement names followed the input edge.</p>
+<p>To rerun these experiments, supply the original model cards described in <code>spice/libraries/README.md</code>. Run NGspice from the spice directory. The portfolio version uses local include paths and names the NAND and NOR delays by the <strong>output</strong> edge. The original measurements have not been independently repeated.</p>
+<h3>Counter verification</h3>
+<p>The rising clock edge advances the counter when incr is high. A high dir selects increment and a low dir selects decrement. Reset is asynchronous and active high.</p>
+<p>The original lab used ModelSim and Vivado. This edition reconstructs the RTL from the report appendix using IEEE numeric_std and adds a self-checking VHDL-2008 testbench. Both the appendix code and the revised design passed the same GHDL simulation. Tests exercise every count in both directions, disabled counting, wraparound at 0 and 255, reset priority and reset between clock edges.</p>
+<p>Run from the project directory with GHDL installed.</p>
+<pre><code class="language-sh">sh run.sh
+</code></pre>
+<p>Open the resulting counter.vcd in a waveform viewer to inspect clk, reset, incr, dir and output.</p>
+<h3>FPGA implementation</h3>
+<p>The original Artix-7 XC7A15T-3 CPG236 project used eight LUTs, eight registers, no block RAM and no DSP blocks according to synthesis. The timing reports distinguish estimated delays from the routed design.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Clock constraint</th>
+<th style="text-align: right;">Worst setup slack</th>
+<th style="text-align: right;">Worst hold slack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthesis</td>
+<td style="text-align: right;">100 MHz</td>
+<td style="text-align: right;">+2.695 ns</td>
+<td style="text-align: right;">−0.851 ns</td>
+</tr>
+<tr>
+<td>Routed</td>
+<td style="text-align: right;">104.058 MHz</td>
+<td style="text-align: right;">0.000 ns</td>
+<td style="text-align: right;">+0.247 ns</td>
+</tr>
+</tbody>
+</table></div>
+<p>The routed design met the reported checks at a 9.610 ns period with no remaining setup margin. Both archived routed summaries specify this period despite different filenames. This is a timing result for the original design. The revised RTL has only been simulated. The lab produced a bitstream but did not test a physical board.</p>
+<p>The supplied XDC uses the original 100 MHz target. Verify pins, bank voltages and reset constraints before reuse. The file excludes reset paths from timing analysis. A hardware implementation should address reset release and verify recovery and removal timing.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#rf">Next project →</a></div></article>
+<article hidden class="case" id="case-rf"><a class="back" href="#projects">← Projects</a><h1>RF and microwave measurements</h1>
+<p><strong>Mohammad Ali Sherafat and Bahadir Alp Cinar · Group T</strong><br />
+Sapienza University of Rome · M.Sc. in Electronics Engineering · Multidisciplinary Laboratory of Electronics I · 2024–25</p>
+<p>How much of a measured RF response comes from the device, and how much comes from the test setup? Across eight experiments, we calibrated network analysers, isolated reflections in the time domain and measured how passive components, amplifiers and mixers behaved as frequency and input power changed.</p>
+<h2>Selected results</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Engineering question</th>
+<th>Measurement</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How long did a signal take to travel through the cable?</td>
+<td>Successive cycles of the input reflection coefficient were spaced 10.5326 MHz apart.</td>
+<td><strong>47.47 ns</strong> one-way delay, calculated as 1/(2Δf) because the reflection travels the cable twice.</td>
+</tr>
+<tr>
+<td>What were the characteristic impedances of two microstrip lines?</td>
+<td>At a quarter wavelength, the input impedances were 12.31 Ω and 51.41 Ω with a 50 Ω load.</td>
+<td><strong>24.81 Ω</strong> and <strong>50.70 Ω</strong>, calculated using the quarter-wave relation Z₀ = √(Zᵢₙ × Zₗ).</td>
+</tr>
+<tr>
+<td>How well did the mixer suppress oscillator leakage?</td>
+<td>With the RF port terminated, a +5 dBm local oscillator produced approximately −40 dBm of leakage at the IF port.</td>
+<td>Approximately <strong>45 dB</strong> of LO-to-IF isolation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>From calibration to device testing</h2>
+<h3>Transmission lines and components · Labs 1–4</h3>
+<p>We measured coaxial cable attenuation and delay, then used a calibrated two-port USB vector network analyser to examine the impedance of lumped components. A nominal 6 Ω resistor showed a resonance near 540 MHz, illustrating why its DC resistance alone could not describe its RF behaviour.</p>
+<p>We also measured the harmonics of a 30 MHz step-recovery diode source and examined how a cavity filter selected individual spectral components. For the network analyser measurements, we used time-domain gating to isolate reflections and compared the forward transmission (S₂₁) in MATLAB before and after gating.</p>
+<h3>Resonators and multiport networks · Labs 5–7</h3>
+<p>We located cavity modes in frequency sweeps up to 6 GHz and examined a resonance near 11.424 GHz. Smith charts and MATLAB fits of the reflection response helped us estimate the unloaded quality factor and coupling at different ports.</p>
+<p>We then measured filters, a T-junction, directional couplers and a 90° hybrid. For the hybrid, we checked both the power split and the relative output phase. Unwrapping the phase made it possible to follow the response through the ±180° display boundary.</p>
+<h3>Amplifier linearity and mixer performance · Lab 8</h3>
+<p>We used a FieldFox N9916A to examine gain compression and two-tone intermodulation. In one test, the tones at 1,050 and 1,150 MHz were 100 MHz apart, each 50 MHz from the 1,100 MHz centre. Across the test series, we used the separation in power between a fundamental and its third-order distortion product to estimate the output third-order intercept point.</p>
+<p>For the mixer, a 1,050 MHz RF input and a 1,000 MHz local oscillator produced the expected 50 MHz difference signal. We then swept RF frequency to assess conversion loss and RF input power to identify compression.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#wireless">Next project →</a></div></article>
+<article hidden class="case" id="case-wireless"><a class="back" href="#projects">← Projects</a><h1>Wireless link simulation and error analysis</h1>
+<p><strong>Mohammad Ali Sherafat · Multidisciplinary Lab 2 · Digital communications</strong></p>
+<p>Why can a receiver lose half its packets when the channel is configured for a 30 dB signal-to-noise ratio? I investigated how echoes, interference and amplifier distortion affect digital receivers in three simulation studies. I used constellation diagrams, eye diagrams and spectrograms to connect changes in the received waveform to decoding errors.</p>
+<h2>QAM · Separating noise from intersymbol interference</h2>
+<p>I compared a noise-only channel with a channel that also included a delayed copy of the transmitted signal. With the echo added, the reported bit error rate reached <strong>9.32%</strong> over approximately 320,000 bits. The noise-only run at the same noise setting recorded no bit errors.</p>
+<p>The equalizer helped separate overlapping symbols, but it also amplified noise at some frequencies. Comparing the eye opening and constellation before and after equalization helped explain why the benefit depended on the interference frequency.</p>
+<h2>Bluetooth · Interference during frequency hopping</h2>
+<p>I examined a frequency-hopping link using Gaussian frequency-shift keying (GFSK). The simulations covered Rayleigh fading, amplifier compression, a single interfering tone and a swept-frequency chirp.</p>
+<p>At the same interference gain setting of 3, the reported bit error rate was <strong>4.00% for the tone</strong> and <strong>3.36% for the chirp</strong>. A spectrogram shows when an interferer overlaps a hop. These two runs illustrate why the timing and frequency of that overlap matter. They do not establish which waveform is more disruptive across all hopping sequences.</p>
+<h2>Wi-Fi · Packet loss under swept-frequency interference</h2>
+<p>I examined an OFDM receiver under fading, clipping and interference. In a no-fading test with the channel SNR set to 30 dB, a chirp at gain 1 reduced the receiver’s estimated SNR to approximately 4 dB. The packet error rate reached <strong>about 50%</strong>. With chirp gain reduced to 0.5, estimated SNR rose to about 9.5 dB and the observed packet error rate ranged from 0% to 2% at 12 Mbps.</p>
+<p>The configured SNR describes the noise setting. The receiver estimate also reflects distortion from the interfering signal. This distinction helps explain why the configured value alone was a poor predictor of packet delivery.</p>
+<h2>Reading the results</h2>
+<p>The QAM and Bluetooth experiments count erroneous bits. The Wi-Fi experiment counts erroneous packets. These percentages describe individual simulation conditions and cannot be used to rank the three technologies directly.</p>
+<p><strong>Methods</strong> · MATLAB block-based simulation, digital modulation, channel equalization, signal visualization, bit and packet error analysis</p>
+<p><strong>Evidence</strong> · QAM report, simulations 5–7 and interference tests · Bluetooth report, Figures 22–24 · Wi-Fi report, simulations 10–11. Values are from the original laboratory reports.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#pll">Next project →</a></div></article>
+<article hidden class="case" id="case-pll"><a class="back" href="#projects">← Projects</a><h1>RF measurements and frequency synthesis</h1>
+<p><strong>Mohammad Ali Sherafat · Multidisciplinary Lab 2 · Sapienza University of Rome</strong></p>
+<p>How can a spectrum measurement distinguish ordinary conversion loss from nonlinear distortion? Across four laboratory studies, I examined modulated signals, tested RF components and compared phase-locked loop (PLL) simulations with the behavior of a programmable synthesizer board.</p>
+<h2>RF amplifier and mixer measurements</h2>
+<p>I used two input tones at 1.95 and 1.98 GHz to characterize a ZRL-2300 amplifier. The measured third-order products appeared at 1.92 and 2.01 GHz, exactly one tone spacing outside the input pair. Their levels were −55.1 and −56.8 dBm at the analyzer. The measurements show how nonlinear distortion can introduce energy close to the wanted signals.</p>
+<p>I also swept a 1.5 GHz mixer input against a 2 GHz local oscillator and measured the 500 MHz difference signal. Subtracting output power from input power gives the conversion loss.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th style="text-align: right;">RF input</th>
+<th style="text-align: right;">IF output</th>
+<th style="text-align: right;">Conversion loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">−10 dBm</td>
+<td style="text-align: right;">−16.98 dBm</td>
+<td style="text-align: right;">6.98 dB</td>
+</tr>
+<tr>
+<td style="text-align: right;">−5 dBm</td>
+<td style="text-align: right;">−11.95 dBm</td>
+<td style="text-align: right;">6.95 dB</td>
+</tr>
+<tr>
+<td style="text-align: right;">−2 dBm</td>
+<td style="text-align: right;">−9.02 dBm</td>
+<td style="text-align: right;">7.02 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The measured loss stayed close to 7 dB. At the highest reported input, the output was only 0.04 dB below the linear response extrapolated from the first point. The sweep therefore does not establish a 1 dB compression point. A follow-up measurement would extend the sweep within the equipment ratings and compare each point against a fitted small-signal response.</p>
+<h2>Analog modulation and demodulation</h2>
+<p>I examined AM sidebands, the effect of frequency deviation on FM bandwidth, and waveform recovery using a spectrum analyzer in zero-span mode. I also characterized the tuning response of a ZOS-765 voltage-controlled oscillator (VCO) and inspected its harmonics.</p>
+<h2>Integer-N and fractional-N PLL simulation</h2>
+<p>In MATLAB and Simulink, I configured a VCO test bench and examined how the divider, charge pump, loop filter and phase detector affect frequency synthesis. A shortened simulation estimated a tuning sensitivity of <strong>15.98 MHz/V</strong>, within <strong>0.13%</strong> of the 16 MHz/V reference. This comparison checks the simulation estimate, independent of the bench measurements.</p>
+<h2>Programmable PLL board</h2>
+<p>I configured the HMC820LP6CE evaluation board using the Hittite PLL software and checked its output on a spectrum analyzer. With a 50 MHz reference and a feedback ratio of 44, the fundamental output was 2.2 GHz. The divided-output experiment showed a 1.2 GHz signal at 4.5 dBm and a residual 2.4 GHz component at −10 dBm. The 14.5 dB separation illustrates why a frequency check alone cannot establish spectral purity.</p>
+<p><strong>Equipment and methods</strong> · Spectrum analyzer, vector network analyzer in continuous-wave mode, RF signal generator, two-tone testing, frequency conversion, MATLAB/Simulink and PLL evaluation software.</p>
+<p><strong>Evidence</strong> · Laboratory reports P01–P04. Measured values and simulation estimates are identified separately. Conversion losses and relative differences were calculated from the reported data.</p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#maintenance">Next project →</a></div></article>
+<article hidden class="case" id="case-maintenance"><a class="back" href="#projects">← Projects</a><h1>Risk assessment and maintenance planning for a physics teaching laboratory</h1>
+<p><strong>Mohammad Ali Sherafat and Nami Ghazaei</strong><br />
+Sapienza University of Rome · Safety and Maintenance for Industrial Systems · 2024–25</p>
+<p>How should a teaching laboratory prioritise corrective work and plan equipment replacement across 20 benches? We combined a laboratory walk-through, hazard screening and fault tree analysis with a cost model for maintaining 80 instruments.</p>
+<h2>Findings and priorities</h2>
+<p>We assessed severity and likelihood across ten hazard categories. Of 49 entries, 29 fell into the critical or urgent bands. Fire and electrical hazards accounted for 16 of those 29. Flying debris accounted for two of the six urgent entries, the most of any single category.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Hazard category</th>
+<th style="text-align: right;">Routine</th>
+<th style="text-align: right;">Special</th>
+<th style="text-align: right;">Critical</th>
+<th style="text-align: right;">Urgent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mechanical</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Electrical</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ergonomics</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Transportation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Flying debris</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Heat</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Structural</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td style="text-align: right;"><strong>23</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>We used fault tree analysis to examine how equipment faults, insulation failures, overloaded supplies and gaps in supervision could contribute to electrical incidents. The proposed action plan covered equipment inspections, protective equipment, signage, training and emergency preparedness.</p>
+<h2>Maintenance and replacement budget</h2>
+<p>The model assumed one oscilloscope, function generator, DC power supply and digital multimeter per bench. We separated recurring costs from capital spending so the laboratory could compare a full replacement with a phased rollout.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Planning scenario</th>
+<th style="text-align: right;">Estimated cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual calibration of 80 instruments</td>
+<td style="text-align: right;">€7,300</td>
+</tr>
+<tr>
+<td>Annual transport and consumables</td>
+<td style="text-align: right;">€570</td>
+</tr>
+<tr>
+<td><strong>Total annual preventive maintenance</strong></td>
+<td style="text-align: right;"><strong>€7,870</strong></td>
+</tr>
+<tr>
+<td>One-time upgrade of all 20 benches, excluding VAT</td>
+<td style="text-align: right;">€62,700</td>
+</tr>
+<tr>
+<td>Five benches per year over four years, assuming proportional costs</td>
+<td style="text-align: right;">€15,675 per year</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calibration represented approximately 93% of recurring maintenance costs. A phased rollout would spread the investment over four budget cycles. Its actual cost would depend on freight and purchasing terms for smaller orders.</p>
+<h2>Follow-up</h2>
+<p>A corrective-action register could link each finding to a responsible person, due date, completion evidence and reassessment. Tracking open urgent items separately would make them visible even when the overall count falls.</p>
+<p><em>Academic assessment based on the 2024–25 project report, Table 2 and sections 14.1.2–14.1.3. The figures are planning estimates. Implementation and subsequent risk reduction were outside the scope of the study.</em></p><div class="buttons"><a href="#projects" class="btn light back">← Projects</a><a class="btn" href="#thesis">Next project →</a></div></article>
+</main><footer><strong>Mohammad Ali Sherafat</strong><a href="research.html">Research</a><a href="Sherafat_Academic_CV.pdf">Academic CV</a><a href="https://github.com/mohamadalisherafat-max">GitHub ↗</a><a href="index.html">Back to top ↑</a></footer><script src="app.js"></script></body></html>

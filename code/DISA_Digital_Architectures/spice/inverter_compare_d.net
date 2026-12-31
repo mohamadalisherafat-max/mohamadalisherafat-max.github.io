@@ -1,0 +1,84 @@
+* inverter_d.net
+* Modifiyng the W region to have a symmetric transfer function of the  static CMOS and desired fdt for  pseudo nMOS
+
+.INCLUDE libraries/16nm_HP.pm
+
+.PARAM V_supply=0.7
+.PARAM Lmin=16n
+.PARAM Wmin=16n
+
+.DC Vin  0  0.7  0.05
+
+*----------------------------------------------------------------------
+* Simulation netlist
+*----------------------------------------------------------------------
+*** INVERT STATIC CMOS *****
+*	D	G	S	B
+Mp1	out1	in	vdd	vdd	pmos	W={Wmin}	L={Lmin} 
+Mn1	out1	in	0	0	nmos	W={Wmin}	L={Lmin}
+
+
+*** INVERTER PSEUDO N_MOS ***
+*	D	G	S	B
+Mp2	out2	0	vdd	vdd	pmos	W={Wmin}	L={Lmin} 
+Mn2	out2	in	0	0	nmos	W={Wmin}	L={Lmin}
+
+*** VOLTAGE SOURCES ***
+Vdd	vdd	0	V_supply
+Vin 	in	0	V_supply
+
+
+.control
+
+*----------------------------*
+* changing Wp of static cmos *
+*----------------------------*
+
+*let value = 16n
+*while (value < 64n)
+*
+*	alter @Mp1[w] = value
+*	run
+*	
+*	echo
+*	echo	Wp_is: $&value
+*	meas dc Vin__at35 when v(out1)=0.35
+*	echo 
+*
+*	let value = value +16n
+*end
+
+*----------------------------*
+* changing Wn of pseudo nmos *
+*----------------------------*
+
+let value2 = 16n
+let i = 0
+while (value2 < 641n)
+			
+	alter	@Mn2[w] = value2
+	run
+	let i=i+1
+	echo
+	echo $&i
+	echo	Wn_is: $&value2	
+	meas dc Vin__at15 when v(out2)=0.15
+	echo 
+	let value2 = value2 +16n
+end
+
+setplot
+
+*----------------------------------------------------------------------
+* plotting pMOS
+*----------------------------------------------------------------------
+*plot in dc1.out1 dc2.out1 dc3.out1 
+
+*----------------------------------------------------------------------
+* plotting pseudo NMOS
+*----------------------------------------------------------------------
+plot in dc1.out2 dc2.out2 dc3.out2 dc4.out2 dc5.out2 dc10.out2 dc15.out2 dc25.out2 dc29.out2 dc35.out2 dc40.out2 
+
+.endc
+
+.END

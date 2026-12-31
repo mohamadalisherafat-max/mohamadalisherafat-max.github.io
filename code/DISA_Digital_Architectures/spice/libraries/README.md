@@ -1,0 +1,1 @@
+The lab used 16nm_HP.pm for the inverter and static CMOS experiments and 45nm_MGK.pm for pass-transistor and transmission-gate simulations. Place authorized copies here. Neither model card was included in the archive.

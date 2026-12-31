@@ -1,0 +1,65 @@
+* inverter_e.net
+* Modifiyng the W region to have a symmetric transcharateristic of the  static CMOS and pseudo nMOS
+* after found the symmetric point we want to study the derivative of the transcharaterisc (aka sensitivity of the device)
+*in the point -1 -1 , where we have the transition (the start of the transition see theory, pinch off ecc.)
+*----------------------------------------------------------------------
+
+.INCLUDE libraries/16nm_HP.pm
+
+.PARAM V_supply=0.7
+.PARAM Lmin=16n
+.PARAM Wmin=16n
+
+.DC Vin  0  0.7  0.01
+.PRINT v(in) v(out1) v(out2) 
+
+* Simulation netlist
+*----------------------------------------------------------------------
+*voltage sources
+Vdd	vdd	0	V_supply
+Vin 	in	0	V_supply
+
+*static cmos
+*	D	G	S	B
+Mp1	out1	in	vdd	vdd	pmos	W={2*Wmin}	L={Lmin} 
+Mn1	out1	in	0	0	nmos	W={Wmin}	L={Lmin}
+
+*pseudo nmos
+*	D	G	S	B
+Mp2	out2	0	vdd	vdd	pmos	W={Wmin}	L={Lmin} 
+Mn2	out2	in	0	0	nmos	W={30*Wmin}	L={Lmin}
+
+
+.control
+run
+let slope_cmos= deriv(v(out1))
+let slope_pseudo= deriv(v(out2))
+
+meas dc vo_h FIND v(out1) WHEN slope_cmos=-1 fall=1 
+meas dc vo_l FIND v(out1) WHEN slope_cmos=-1 rise=1
+
+meas dc vi_h WHEN slope_cmos=-1 rise=1 
+meas dc vi_l WHEN slope_cmos=-1 fall=1 
+
+meas dc vo2_h FIND v(out2) WHEN slope_pseudo=-1 fall=1 
+meas dc vo2_l FIND v(out2) WHEN slope_pseudo=-1 rise=1 
+
+meas dc vi2_h WHEN slope_pseudo=-1 rise=1 
+meas dc vi2_l WHEN slope_pseudo=-1 fall=1 
+
+let nml1= vi_l-vo_l
+let nmh1= vo_h-vi_h
+let nml2= vi2_l-vo2_l
+let nmh2= vo2_h-vi2_h
+
+print nml1 nmh1 nml2 nmh2
+
+
+plot dc1.out1 deriv(dc1.out1) dc1.out2 deriv(dc1.out2)
+*plot dc1.out1 deriv(dc1.out1)
+*plot dc1.out2 deriv(dc1.out2)
+
+.endc
+
+
+.END

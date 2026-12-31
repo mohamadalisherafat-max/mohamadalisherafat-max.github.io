@@ -1,0 +1,30 @@
+* inverter_c.net
+* Perform a DC Sweep simulation of a static CMOS and a pseudo nMOS
+
+.INCLUDE libraries/16nm_HP.pm
+.PARAM V_supply=0.7
+.PARAM Lmin=16n
+.PARAM Wmin=16n
+
+.DC Vin  0  0.7 0.01 
+
+*Voltage sources
+Vdd	vdd	0	V_supply
+Vin 	in	0	V_supply
+
+*	D	G	S	B
+Mp1	out1	in	vdd	vdd	pmos	W={Wmin}	L={Lmin} 
+Mn1	out1	in	0	0	nmos	W={Wmin}	L={Lmin}
+
+*	D	G	S	B
+Mp2	out2	0	vdd	vdd	pmos	W={Wmin}	L={Lmin} 
+Mn2	out2	in	0	0	nmos	W={Wmin}	L={Lmin}
+
+
+.control
+run
+setplot
+plot in dc1.out1 dc1.out2
+.endc
+
+.END

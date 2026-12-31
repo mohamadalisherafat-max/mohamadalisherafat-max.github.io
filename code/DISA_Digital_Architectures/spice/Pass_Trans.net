@@ -1,0 +1,53 @@
+* Esercitazione 5a: MUX A PASS TRANSISTOR - problemi livelli deboli**
+*********************************************************************
+
+.INCLUDE libraries/45nm_MGK.pm
+
+.tran 5p 85n
+.PARAM Wmin=45n 
+.PARAM Lmin=45n
+.PARAM V_supply=1
+
+
+.measure tran v1_weak1 MAX v(v1) from=0   to=25n
+.measure tran v1_weak0 min v(v1) from=30n to=65n
+
+.measure tran v2_weak1 MAX v(v2) from=0   to=25n
+.measure tran v2_weak0 min v(v2) from=30n to=65n
+
+
+*PASS TRANSISTORS
+*sopra
+Mp1	nodeB	nodeS	v1	vdd	pmos	L={Lmin} W={4*Wmin}  
+Mn1	v1	nodeS	nodeA	gnd	nmos	L={Lmin} W={4*Wmin}         
+
+*sotto
+Mp3	nodeB	nodeS	v2	vdd	pmos	L={Lmin} W={4*Wmin} 
+Mn3	v2	nodeS	nodeA	gnd	nmos	L={Lmin} W={4*Wmin}
+       
+*INVERTER FINALI
+*sopra
+Mp2	OUT1	v1	vdd	vdd	pmos	L={Lmin} W={5*Wmin}     
+Mn2	OUT1	v1	gnd	gnd 	nmos	L={Lmin} W={2*Wmin}
+          
+*sotto         
+Mp4	OUT2	v2	vdd	vdd	pmos	L={Lmin} W={5*Wmin}        
+Mn4	OUT2	v2	gnd	gnd	nmos	L={Lmin} W={3*Wmin}         
+
+*SEGNALI D'INGRESSO 
+VDD	vdd	gnd	V_supply
+
+*				v1   v2   TD   TR    TF     PW    PER
+VinA	nodeA	gnd	PULSE  (0     1   1n   100p  0.5p   4.9n   10n)
+VinB	nodeB	gnd	PULSE  (0     1   1n   100p  0.5p   9.9n   20n)
+VSEL	nodeS	gnd	PULSE  (0     1   1n   100p  0.5p   25n    70n)
+
+.CONTROL
+run
+plot  nodeA nodeb+1 nodeS+2
+plot  v1 out1+1 nodes+2
+plot  v2 out2+1 nodes+2
+setplot
+.ENDC
+
+.END

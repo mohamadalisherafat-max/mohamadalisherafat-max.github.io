@@ -1,0 +1,38 @@
+*nor_cmos.net*
+
+.INCLUDE libraries/16nm_HP.pm
+
+.tran 0.1p 250p  
+.PARAM Lmin=16n
+.PARAM Wmin=16n
+.PARAM V_supply=0.7
+
+.meas tran delay_LH trig v(an) val={0.35} fall=1 targ v(out) val={0.35} rise=1
+.meas tran delay_HL trig v(an) val={0.35} rise=1 targ v(out) val={0.35} fall=1
+
+*INVERTER D'INGRESSO
+Mn1	an	a	gnd	gnd	nmos  L={Lmin} W={2*Wmin}         
+Mp2	an 	a	vdd 	vdd 	pmos  L={Lmin} W={4*Wmin}
+
+*NOR CMOS
+Mp3	node1 	an 	vdd 	vdd 	pmos L={Lmin} W={4*Wmin}         
+Mp4     out 	b 	node1 	vdd 	pmos L={Lmin} W={4*Wmin}         
+Mn3     out 	an 	gnd 	gnd	nmos L={Lmin} W={1*Wmin}
+Mn4     out 	b 	gnd 	gnd	nmos L={Lmin} W={1*Wmin} 
+
+*INVERTER D'USCITA         
+Mn5	out2	out	gnd	gnd	nmos L={Lmin} W={2*Wmin}        
+Mp5	out2	out	vdd	vdd 	pmos L={Lmin} W={4*Wmin}         
+
+*SEGNALI D'INGRESSO         
+Vdd	vdd	gnd	V_supply
+VinB	b	gnd	0
+*				v1   v2   TD   TR    TF     PW  PER
+VinA	a	gnd	PULSE  (0   0.7   1p   0.5p  0.5p   50p 100p)
+
+.CONTROL
+run
+plot an out
+.ENDC
+
+.END
